@@ -1,0 +1,7419 @@
+/* CSS Reset и базовые стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+:root {
+    --primary-color: #6366f1;
+    --primary-dark: #4f46e5;
+    --primary-light: #8b5cf6;
+    --secondary-color: #10b981;
+    --secondary-dark: #059669;
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --dark-color: #1f2937;
+    --darker-color: #111827;
+    --light-color: #f8fafc;
+    --text-color: #374151;
+    --text-light: #6b7280;
+    --border-color: #e5e7eb;
+    --border-radius: 12px;
+    --border-radius-lg: 16px;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --transition: all 0.3s ease;
+    --bg-color: #0f172a;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --text-muted: rgba(255, 255, 255, 0.7);
+    --success-color: #10b981;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: var(--light-color);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Анимации левитации ТОЛЬКО для нужных элементов */
+@keyframes levitate {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+
+/* Левитирующие карточки в hero */
+.floating-card {
+    position: absolute;
+    background: var(--card-bg);
+    padding: 15px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    color: white;
+    animation: levitate 3s ease-in-out infinite;
+}
+
+.floating-card:nth-child(1) {
+    top: 20px;
+    left: 0;
+    animation-delay: 0s;
+}
+
+.floating-card:nth-child(2) {
+    top: 50%;
+    right: 100px; /* Сдвигаем левее уменьшая right */
+    transform: translateY(-50%);
+    animation-delay: 1s;
+}
+
+.floating-card:nth-child(3) {
+    bottom: 50px; /* Вместо 20px - поднять выше */
+    left: -0.1%; /* Вместо 50% - сдвинуть */
+    transform: translateX(-80%); /* Вместо translateX(-80%) */
+    animation-delay: -1s;
+    
+}
+
+.floating-card:hover {
+    animation-play-state: paused;
+    transform: translateY(-5px) scale(1.05);
+}
+
+/* Preloader */
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--darker-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+}
+
+.preloader.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loader {
+    text-align: center;
+}
+
+.loader-circle {
+    width: 60px;
+    height: 60px;
+    border: 3px solid rgba(99, 102, 241, 0.3);
+    border-top: 3px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+.loader-text {
+    font-size: 24px;
+    font-weight: 700;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Header */
+.header {
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Убираем лишние отступы у всего header */
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start !important; /* Прижимаем всё к левому краю */
+    padding: 15px 0;
+    width: 100%;
+    gap: 20px; /* Равномерные отступы между элементами */
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 24px;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+    margin-right: 0; /* Убираем отступ */
+}
+
+.logo i {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 28px;
+}
+
+/* Контейнер для правой части - выравниваем по правому краю */
+.header-controls {
+    margin-left: auto; /* Толкает всё к правому краю */
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.support-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    margin-right: 20px;
+}
+
+.support-btn:hover {
+    background: var(--secondary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(76, 201, 240, 0.3);
+}
+
+.language-selector,
+.currency-selector {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--border-radius);
+    padding: 8px 12px;
+    color: white;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    font-family: inherit;
+    transition: var(--transition);
+}
+
+.language-selector:hover,
+.currency-selector:hover {
+    border-color: var(--primary-color);
+}
+
+/* Навигационное меню - сдвигаем влево */
+/* Стили для кнопки поддержки в хедере */
+/* Гарантируем что кнопка поддержки в хедере видна */
+#header-support-button {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+#header-support-button:hover {
+    background: rgba(99, 102, 241, 0.2);
+    color: white;
+}
+
+/* Убедимся что навигационное меню правильно отображается */
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+    position: relative;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+
+.nav-link:hover,
+.nav-link.active {
+    background: rgba(99, 102, 241, 0.2);
+    color: white;
+}
+
+/* Бейдж в корзине - позиционируем правильно */
+.badge {
+    background: var(--danger-color);
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    position: absolute;
+    top: -5px;
+    right: -5px;
+}
+
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 8px;
+}
+
+/* Main Content */
+.main {
+    padding: 30px 0;
+    min-height: calc(100vh - 80px);
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 30px;
+}
+
+/* Sidebar - разделяем состояния */
+.sidebar {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(20px);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 25px;
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+    margin-left: 0;
+    width: 280px;
+    margin-right: 0;
+}
+
+/* Состояние: пользователь НЕ авторизован */
+.sidebar.unauthenticated .user-info {
+    display: none; /* Скрываем информацию о пользователе */
+}
+
+/* Управление видимостью сайдбара */
+.sidebar.unauthenticated .sidebar-auth-prompt {
+    display: block;
+}
+
+.sidebar.authenticated .sidebar-auth-prompt {
+    display: none;
+}
+
+.sidebar.unauthenticated .sidebar-header,
+.sidebar.unauthenticated .sidebar-nav {
+    display: none;
+}
+
+.sidebar.authenticated .sidebar-header,
+.sidebar.authenticated .sidebar-nav {
+    display: block;
+}
+.sidebar.authenticated .user-info {
+    display: flex; /* Показываем информацию о пользователе */
+}
+/* Блок входа (по умолчанию скрыт) */
+.sidebar-auth-prompt {
+    display: none; /* Скрыт по умолчанию */
+    text-align: center;
+    padding: 30px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius);
+    margin: 20px 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-auth-prompt h4 {
+    color: white;
+    margin-bottom: 12px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.sidebar-auth-prompt p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.sidebar-auth-prompt .btn {
+    padding: 14px 24px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Остальные стили остаются без изменений */
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.user-avatar {
+    width: 60px;
+    height: 60px;
+    background: var(--gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+}
+
+.user-details {
+    flex: 1;
+}
+
+.user-name {
+    color: white;
+    font-weight: 600;
+    margin-bottom: 4px;
+    font-size: 16px;
+}
+
+.user-balance {
+    color: var(--secondary-color);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-header {
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 20px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar {
+    width: 50px;
+    height: 50px;
+    background: var(--gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+}
+
+.user-details {
+    flex: 1;
+}
+
+.user-name {
+    color: white;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.user-balance {
+    color: var(--secondary-color);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+    position: relative;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: rgba(99, 102, 241, 0.2);
+    color: white;
+}
+
+.sidebar-badge {
+    margin-left: auto;
+    background: var(--danger-color);
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Content */
+.content {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(20px);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    min-height: 600px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* Hero Section */
+.hero-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    margin-bottom: 60px;
+}
+
+.hero-content {
+    color: white;
+}
+
+.hero-title {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+.gradient-text {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.hero-image {
+    position: relative;
+    height: 300px;
+}
+
+/* Features Grid */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 60px;
+}
+
+.feature-card {
+    background: var(--card-bg);
+    padding: 30px 20px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    color: white;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    color: white;
+}
+
+.feature-card p {
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* Popular Section */
+.popular-section {
+    margin-bottom: 40px;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+}
+
+/* Products Grid */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.product-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    transition: var(--transition);
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(99, 102, 241, 0.5);
+    box-shadow: var(--shadow-lg);
+}
+
+.product-image {
+    height: 180px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-image i {
+    font-size: 48px;
+    color: white;
+}
+
+.product-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--primary-color);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-available {
+    background: var(--secondary-color);
+}
+
+.badge-hot {
+    background: #ef4444;
+}
+
+.badge-new {
+    background: #8b5cf6;
+}
+
+.badge-preorder {
+    background: var(--primary-color);
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.product-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 8px;
+    line-height: 1.4;
+    height: 44px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.product-description {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 12px;
+    line-height: 1.5;
+    height: 42px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.product-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.product-genre {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+}
+
+.product-price {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin-bottom: 16px;
+}
+
+.product-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.product-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: inherit;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.btn-primary {
+    background: var(--gradient);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-secondary {
+    background: var(--secondary-color);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: var(--secondary-dark);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+.btn-outline:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: var(--danger-color);
+    color: white;
+}
+
+.btn-danger:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.btn-large {
+    padding: 16px 32px;
+    font-size: 16px;
+}
+
+.btn-sm {
+    padding: 8px 16px;
+    font-size: 12px;
+}
+
+.btn-block {
+    width: 100%;
+    justify-content: center;
+}
+
+.w-100 {
+    width: 100%;
+}
+
+/* Categories */
+.categories {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.category-btn {
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 500;
+    color: white;
+}
+
+.category-btn.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.category-btn:hover:not(.active) {
+    border-color: var(--primary-color);
+}
+
+/* Cart Styles */
+.cart-container {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 24px;
+}
+
+.cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cart-item-image {
+    width: 60px;
+    height: 60px;
+    background: var(--gradient);
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+}
+
+.cart-item-details {
+    flex: 1;
+}
+
+.cart-item-name {
+    font-weight: 600;
+    color: white;
+    margin-bottom: 4px;
+}
+
+.cart-item-price {
+    color: var(--secondary-color);
+    font-weight: 600;
+}
+
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.quantity-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: transparent;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.quantity-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.cart-summary {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius);
+    padding: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    height: fit-content;
+}
+
+.summary-card h3 {
+    color: white;
+    margin-bottom: 16px;
+    font-size: 18px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+}
+
+/* Empty States */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.empty-state i {
+    font-size: 64px;
+    margin-bottom: 20px;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.empty-state h3 {
+    color: white;
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+/* Modals */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    overflow-y: auto;
+}
+
+.modal.active {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    opacity: 1;
+    padding: 20px 0;
+}
+
+.modal-content {
+    background: var(--bg-color);
+    border-radius: 12px;
+    width: 90%;
+    max-width: 600px;
+    margin: 20px auto;
+    transform: scale(0.7);
+    transition: transform 0.3s ease;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.modal.active .modal-content {
+    transform: scale(1);
+}
+
+.modal-header {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(76, 201, 240, 0.2);
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    background: linear-gradient(135deg, #4cc9f0, #3aa8cc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.close-modal:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+/* Toast */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--secondary-color);
+    color: white;
+    padding: 16px 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    transform: translateX(400px);
+    transition: var(--transition);
+    z-index: 3000;
+    max-width: 400px;
+}
+
+.toast.show {
+    transform: translateX(0);
+}
+
+.toast-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.toast.error {
+    background: var(--danger-color);
+}
+
+.toast.warning {
+    background: var(--warning-color);
+}
+
+/* Product Details Modal */
+.product-details-modal {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.product-image-large {
+    width: 200px;
+    height: 200px;
+    background: var(--gradient);
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    color: white;
+}
+
+.product-details-info {
+    flex: 1;
+}
+
+.product-price-large {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin: 16px 0;
+}
+
+.product-features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+}
+
+.feature-item i {
+    color: var(--primary-color);
+    width: 16px;
+}
+
+/* Payment Form */
+.payment-form {
+    color: white;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--border-radius);
+    color: white;
+    font-size: 16px;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* SMS Verification */
+.sms-verification {
+    text-align: center;
+    color: white;
+}
+
+.sms-code-input {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.sms-digit {
+    width: 50px;
+    height: 60px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--border-radius);
+    color: white;
+    transition: var(--transition);
+}
+
+.sms-digit:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.3);
+}
+
+/* Utility Classes */
+.text-center { text-align: center; }
+.mb-0 { margin-bottom: 0; }
+.mb-4 { margin-bottom: 16px; }
+.mb-8 { margin-bottom: 32px; }
+.mb-20 { margin-bottom: 20px; }
+.mt-4 { margin-top: 16px; }
+.mt-8 { margin-top: 32px; }
+.mt-10 { margin-top: 10px; }
+.mt-20 { margin-top: 20px; }
+.d-flex { display: flex; }
+.align-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.gap-4 { gap: 16px; }
+.w-100 { width: 100%; }
+
+/* Dropdown меню - сдвигаем влево */
+.dropdown {
+    position: relative;
+    display: inline-block;
+    margin-left: 0;
+    margin-right: 10px;
+}
+
+.dropdown-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--border-radius);
+    padding: 8px 12px;
+    color: white;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    font-family: inherit;
+    transition: var(--transition);
+    min-width: 120px;
+    justify-content: space-between;
+}
+
+.dropdown-btn:hover {
+    border-color: var(--primary-color);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.dropdown-btn i:last-child {
+    font-size: 12px;
+    transition: var(--transition);
+}
+
+.dropdown-btn.active i:last-child {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--border-radius);
+    padding: 8px;
+    margin-top: 4px;
+    z-index: 1000;
+    display: none;
+    box-shadow: var(--shadow-lg);
+    min-width: 180px;
+}
+
+.dropdown-menu.show {
+    display: block;
+    animation: dropdownFadeIn 0.2s ease;
+}
+
+@keyframes dropdownFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: var(--transition);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.dropdown-item:hover {
+    background: rgba(99, 102, 241, 0.2);
+    color: white;
+}
+
+.dropdown-item.active {
+    background: rgba(99, 102, 241, 0.3);
+    color: white;
+}
+
+.dropdown-item .fa-check {
+    color: var(--primary-color);
+    font-size: 12px;
+}
+
+.dropdown-item:not(.active) .fa-check {
+    display: none;
+}
+
+/* Support Modal */
+.support-modal-content {
+    max-width: 1000px !important;
+    max-height: 700px !important;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.support-dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    height: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.support-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.support-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 25px;
+    border: 1px solid rgba(76, 201, 240, 0.2);
+    transition: all 0.4s ease;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.support-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 
+        0 15px 40px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    border-color: rgba(76, 201, 240, 0.4);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.card-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: white;
+}
+
+.telegram-icon { background: linear-gradient(135deg, #0088cc, #00aced); }
+.email-icon { background: linear-gradient(135deg, #ea4335, #d14836); }
+.chat-icon { background: linear-gradient(135deg, #25d366, #128c7e); }
+.clock-icon { background: linear-gradient(135deg, #ff6b6b, #ee5a52); }
+.shield-icon { background: linear-gradient(135deg, #4ecdc4, #44a08d); }
+.guarantee-icon { background: linear-gradient(135deg, #fd9644, #fa8231); }
+
+.card-header h3 {
+     margin-left: -10px;
+    font-size: 1.3rem;
+    color: white;
+    font-weight: 600;
+}
+
+.card-description {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+
+.contact-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(76, 201, 240, 0.15);
+    backdrop-filter: blur(5px);
+}
+
+.contact-info i {
+    color: var(--primary-color);
+    font-size: 16px;
+}
+
+.contact-info span {
+    font-weight: 500;
+    color: white;
+}
+
+/* Стили для рабочих ссылок */
+.btn-telegram {
+    background: linear-gradient(135deg, #0088cc, #00aced);
+    color: white;
+    border: none;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: var(--border-radius);
+    transition: all 0.3s ease;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-telegram:hover {
+    background: linear-gradient(135deg, #0077b5, #0095cc);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 136, 204, 0.3);
+    color: white;
+    text-decoration: none;
+}
+
+.btn-email {
+    background: linear-gradient(135deg, #ea4335, #d14836);
+    color: white;
+    border: none;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: var(--border-radius);
+    transition: all 0.3s ease;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-email:hover {
+    background: linear-gradient(135deg, #d33426, #b03c30);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(234, 67, 53, 0.3);
+    color: white;
+    text-decoration: none;
+}
+
+/* Гарантируем что ссылки выглядят как кнопки */
+a.btn {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+a.btn:hover {
+    text-decoration: none;
+}
+
+.btn-email:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(234, 67, 53, 0.5);
+    background: linear-gradient(135deg, #d14836, #ea4335);
+}
+
+.btn-chat {
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    color: white;
+    border: none;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+}
+
+.btn-chat:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5);
+    background: linear-gradient(135deg, #128c7e, #25d366);
+}
+
+.schedule-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.schedule-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.schedule-item:last-child {
+    border-bottom: none;
+}
+
+.days {
+    font-weight: 500;
+    color: white;
+}
+
+.time {
+    color: var(--primary-color);
+    font-weight: 600;
+    background: rgba(76, 201, 240, 0.1);
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.security-features,
+.guarantee-features {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    border: 1px solid rgba(76, 201, 240, 0.1);
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+}
+
+.feature-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(76, 201, 240, 0.3);
+    transform: translateX(5px);
+}
+
+.feature-item i {
+    color: var(--success-color);
+    font-size: 14px;
+}
+
+.feature-item span {
+    font-size: 0.9rem;
+    color: white;
+}
+
+.response-time-card {
+    background: linear-gradient(135deg, rgba(76, 201, 240, 0.9), rgba(58, 168, 204, 0.9));
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 20px;
+    color: white;
+    margin-top: auto;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 
+        0 8px 32px rgba(76, 201, 240, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.response-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.response-content i {
+    font-size: 24px;
+}
+
+.response-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.response-text strong {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.response-text span {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .sidebar {
+        display: none;
+    }
+    
+    .cart-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+}
+/* Для очень маленьких экранов - дополнительное выравнивание */
+@media (max-width: 480px) {
+    /* Контейнер для правой части - теперь занимает оставшееся пространство */
+    .header-controls {
+    margin-left: auto !important; /* Толкает всё к правому краю */
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+/* Кнопка поддержки - сдвигаем ближе к центру */
+.support-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    margin-right: 10px; /* Уменьшаем отступ */
+}
+
+/* Выпадающие меню - сдвигаем левее */
+.dropdown {
+    position: relative;
+    display: inline-block;
+    margin-left: 0;
+    margin-right: 0;
+}
+    
+    .nav-link {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+    
+    .support-btn,
+    #auth-button {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+    
+    .support-btn span,
+    #auth-button span {
+        display: none; /* Скрываем текст на очень маленьких экранах */
+    }
+    
+    .support-btn,
+    #auth-button {
+        padding: 10px;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Мобильное меню - сдвигаем влево */
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 8px;
+    margin-left: 0;
+}
+    
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+    
+    .container {
+        padding: 0 15px;
+    }
+    
+    .content {
+        padding: 20px;
+    }
+
+    .hero-title {
+        font-size: 28px;
+    }
+
+    .hero-subtitle {
+        font-size: 16px;
+    }
+
+    .categories {
+        justify-content: center;
+    }
+
+    .cart-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .cart-item-controls {
+        justify-content: center;
+    }
+
+    .product-details-modal {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .support-dashboard {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .support-card {
+        padding: 20px;
+    }
+    
+    .card-header {
+        gap: 12px;
+    }
+
+    .support-btn span {
+        display: none;
+    }
+    
+/* Кнопка поддержки - сдвигаем ближе к центру */
+.support-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    margin-right: 10px; /* Уменьшаем отступ */
+}
+
+    /* Кнопка входа - сдвигаем влево */
+#auth-button {
+    margin-left: 0;
+    margin-right: 10px;
+}
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 12px;
+    }
+    
+    .content {
+        padding: 16px;
+    }
+    
+    .modal-content {
+        margin: 10px;
+    }
+    
+    .btn {
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card {
+        padding: 20px;
+    }
+
+    .hero-section {
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+
+    /* Выпадающие меню - сдвигаем левее */
+.dropdown {
+    position: relative;
+    display: inline-block;
+    margin-left: 0;
+    margin-right: 0;
+}
+    
+    .dropdown-btn span {
+        display: none;
+    }
+}
+
+/* Стили для поиска в каталоге */
+.search-box {
+    position: relative;
+    max-width: 500px;
+    margin: 20px 0;
+}
+
+.search-box i {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary-color);
+    font-size: 18px;
+    z-index: 2;
+    transition: var(--transition);
+}
+
+#search-input {
+    width: 100%;
+    padding: 16px 20px 16px 60px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50px;
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+#search-input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 400;
+}
+
+#search-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.2),
+        0 0 0 4px rgba(99, 102, 241, 0.1);
+    transform: translateY(-2px);
+}
+
+#search-input:hover {
+    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Анимация при фокусе */
+.search-box:focus-within i {
+    color: var(--secondary-color);
+    transform: translateY(-50%) scale(1.1);
+}
+
+
+
+
+
+/* Эффект поиска с результатами */
+.search-box.has-results::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 20px;
+    right: 20px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    border-radius: 2px;
+    animation: searchPulse 2s infinite;
+}
+
+.search-results-count.show {
+    opacity: 1;
+}
+@keyframes searchPulse {
+    0%, 100% {
+        opacity: 0.7;
+        transform: scaleX(0.95);
+    }
+    50% {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+
+/* Стили для страницы каталога */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.page-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Стиль для пустых результатов */
+.empty-search {
+    text-align: center;
+    padding: 60px 20px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.empty-search i {
+    font-size: 64px;
+    margin-bottom: 20px;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.empty-search h3 {
+    color: white;
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+/* Адаптивность для поиска */
+@media (max-width: 768px) {
+    .page-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .search-box {
+        max-width: 100%;
+        margin: 10px 0;
+    }
+    
+    .page-title {
+        font-size: 2rem;
+        text-align: center;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    #search-input {
+        padding: 14px 16px 14px 50px;
+        font-size: 14px;
+    }
+    
+    .search-box i {
+        left: 16px;
+        font-size: 16px;
+    }
+    
+    .page-title {
+        font-size: 1.8rem;
+        gap: 10px;
+    }
+}
+/* Profile Page Styles */
+.profile-container {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 30px;
+}
+
+.profile-sidebar {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius-lg);
+    padding: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    height: fit-content;
+    position: sticky;
+    top: 120px;
+}
+
+.profile-avatar-section {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    background: var(--gradient);
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.profile-avatar:hover {
+    transform: scale(1.05);
+}
+
+.profile-avatar:hover .avatar-overlay {
+    opacity: 1;
+}
+
+#profile-avatar-icon {
+    font-size: 48px;
+    color: white;
+}
+
+.avatar-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.avatar-overlay i {
+    color: white;
+    font-size: 24px;
+}
+
+#profile-display-name {
+    color: white;
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.profile-email {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.profile-stats h3 {
+    color: white;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stats-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: var(--transition);
+}
+
+.stat-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateX(5px);
+}
+
+.stat-item i {
+    color: var(--primary-color);
+    font-size: 20px;
+    width: 24px;
+    text-align: center;
+}
+
+.stat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-value {
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.stat-label {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+/* Profile Content */
+.profile-content {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius-lg);
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.profile-section {
+    margin-bottom: 30px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.profile-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.profile-section h3 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 0;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--border-radius);
+    color: white;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+/* Referral Section */
+.referral-section {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.referral-info p {
+    color: var(--text-muted);
+    margin-bottom: 15px;
+}
+
+.referral-code {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.code-display {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px 15px;
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.code-display span {
+    color: var(--secondary-color);
+    font-weight: 600;
+    font-family: monospace;
+}
+
+/* Profile Actions */
+.profile-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .profile-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .profile-sidebar {
+        position: static;
+        order: 2;
+    }
+    
+    .profile-content {
+        order: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .profile-container {
+        gap: 20px;
+    }
+    
+    .profile-sidebar,
+    .profile-content {
+        padding: 20px;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .profile-actions {
+        flex-direction: column;
+    }
+    
+    .referral-code {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-sidebar,
+    .profile-content {
+        padding: 15px;
+    }
+    
+    .profile-avatar {
+        width: 100px;
+        height: 100px;
+    }
+    
+    #profile-avatar-icon {
+        font-size: 36px;
+    }
+}
+
+/* Auth Modal Styles */
+.auth-modal-content {
+    max-width: 400px !important;
+}
+
+.auth-step {
+    display: none;
+}
+
+.auth-step.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.auth-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.auth-method-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius);
+    color: white;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.auth-method-btn:hover {
+    border-color: var(--primary-color);
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+}
+
+.auth-method-btn i {
+    font-size: 20px;
+    color: var(--primary-color);
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.auth-switch span {
+    color: var(--text-muted);
+    margin-right: 8px;
+}
+
+.btn-link {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 14px;
+}
+
+.btn-link:hover {
+    color: var(--primary-light);
+}
+
+/* Code Verification */
+.code-info {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--border-radius);
+}
+
+.code-info p {
+    color: var(--text-muted);
+    margin: 0;
+}
+
+#contact-display {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.sms-verification {
+    margin-bottom: 20px;
+}
+
+.sms-code-input {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.sms-digit {
+    width: 45px;
+    height: 55px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--border-radius);
+    color: white;
+    transition: var(--transition);
+}
+
+.sms-digit:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.3);
+    transform: scale(1.05);
+}
+
+.code-timer {
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+#resend-code {
+    margin-top: 8px;
+}
+
+/* User State Styles */
+.user-auth-state {
+    display: none;
+}
+
+.user-auth-state.authenticated {
+    display: block;
+}
+
+.user-auth-state.unauthenticated {
+    display: block;
+}
+
+/* Специальные стили для блока входа */
+/* Стили для промпта авторизации */
+/* ==================== УЛУЧШЕННЫЕ СТИЛИ ДЛЯ КНОПКИ ВХОДА ==================== */
+
+/* Стили для промпта авторизации */
+.sidebar-auth-prompt {
+    display: block;
+    background: linear-gradient(135deg, var(--primary-color, #6c5ce7), #8b5ceb);
+    color: white;
+    padding: 25px 20px;
+    border-radius: 16px;
+    margin: 20px 0;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(139, 92, 235, 0.4);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.sidebar-auth-prompt::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.15) 1%, transparent 1%);
+    background-size: 15px 15px;
+    opacity: 0.3;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(180deg);
+    }
+}
+
+.sidebar-auth-prompt h4 {
+    margin: 0 0 12px 0;
+    font-size: 18px;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar-auth-prompt p {
+    margin: 0 0 25px 0;
+    font-size: 14px;
+    opacity: 0.95;
+    position: relative;
+    z-index: 1;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+/* УВЕЛИЧЕННАЯ КНОПКА - чтобы текст полностью поместился */
+.sidebar-auth-prompt .btn {
+    background: rgba(255, 255, 255, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    color: white;
+    backdrop-filter: blur(15px);
+    position: relative;
+    z-index: 1;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    padding: 18px 20px; /* Увеличили вертикальный padding */
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 12px;
+    min-height: 58px; /* Увеличили минимальную высоту */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px; /* Увеличили отступ между иконкой и текстом */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    line-height: 1.2;
+}
+
+.sidebar-auth-prompt .btn:hover {
+    background: rgba(255, 255, 255, 0.35);
+    border-color: rgba(255, 255, 255, 0.6);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar-auth-prompt .btn:active {
+    transform: translateY(-1px) scale(1.01);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+/* Анимация пульсации для привлечения внимания */
+@keyframes pulse-glow {
+    0%, 100% {
+        box-shadow: 0 4px 15px rgba(139, 92, 235, 0.4);
+    }
+    50% {
+        box-shadow: 0 4px 20px rgba(139, 92, 235, 0.8), 0 0 30px rgba(139, 92, 235, 0.4);
+    }
+}
+
+.sidebar-auth-prompt .btn {
+    animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Увеличенная иконка кнопки */
+.sidebar-auth-prompt .btn i {
+    font-size: 18px;
+    opacity: 0.9;
+    flex-shrink: 0; /* Запрещаем сжатие иконки */
+}
+
+/* Гарантируем, что текст всегда будет виден полностью */
+.sidebar-auth-prompt .btn span {
+    display: inline-block;
+    white-space: nowrap; /* Запрещаем перенос текста */
+    overflow: visible; /* Разрешаем отображение полного текста */
+    text-overflow: clip; /* Убираем обрезку текста */
+    flex: 1; /* Занимает всё доступное пространство */
+    text-align: center;
+    font-size: 16px; /* Явно указываем размер шрифта */
+    letter-spacing: 0.2px; /* Немного увеличиваем межбуквенный интервал */
+}
+
+/* Управление видимостью */
+.sidebar:not(.unauthenticated) .sidebar-auth-prompt {
+    display: none !important;
+}
+
+.sidebar.unauthenticated .sidebar-auth-prompt {
+    display: block;
+    animation: slideInUp 0.6s ease-out;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.sidebar.unauthenticated .sidebar-header {
+    display: none;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+    .sidebar-auth-prompt {
+        margin: 15px 10px;
+        padding: 20px 15px;
+    }
+    
+    .sidebar-auth-prompt h4 {
+        font-size: 16px;
+    }
+    
+    .sidebar-auth-prompt p {
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+    
+    .sidebar-auth-prompt .btn {
+        padding: 16px 18px;
+        font-size: 15px;
+        min-height: 54px;
+        gap: 10px;
+    }
+    
+    .sidebar-auth-prompt .btn span {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar-auth-prompt {
+        margin: 10px 5px;
+        padding: 18px 12px;
+    }
+    
+    .sidebar-auth-prompt .btn {
+        padding: 14px 16px;
+        font-size: 14px;
+        min-height: 50px;
+        gap: 8px;
+    }
+    
+    .sidebar-auth-prompt .btn i {
+        font-size: 16px;
+    }
+    
+    .sidebar-auth-prompt .btn span {
+        font-size: 14px;
+    }
+}
+
+/* Улучшение контрастности текста */
+.sidebar-auth-prompt h4,
+.sidebar-auth-prompt p,
+.sidebar-auth-prompt .btn {
+    color: white !important;
+}
+
+/* Эффект свечения при наведении */
+.sidebar-auth-prompt:hover::before {
+    opacity: 0.4;
+}
+
+/* Дополнительные улучшения для лучшей читаемости */
+.sidebar-auth-prompt {
+    line-height: 1.4;
+}
+/* Управление видимостью */
+.sidebar:not(.unauthenticated) .sidebar-auth-prompt {
+    display: none !important;
+}
+
+.sidebar.unauthenticated .sidebar-auth-prompt {
+    display: block;
+}
+
+.sidebar.unauthenticated .sidebar-header {
+    display: none;
+}
+
+.sidebar-auth-prompt p {
+    color: var(--text-muted);
+    font-size: 14px; /* Увеличили шрифт */
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+/* Auth Required Sections */
+.auth-required {
+    position: relative;
+}
+
+.auth-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(5px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--border-radius);
+    z-index: 10;
+}
+
+.auth-overlay-content {
+    text-align: center;
+    padding: 30px;
+}
+
+.auth-overlay-content i {
+    font-size: 48px;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.auth-overlay-content h3 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.auth-overlay-content p {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+/* Увеличиваем кнопку входа в sidebar */
+.sidebar-auth-prompt .btn {
+    padding: 14px 24px; /* Увеличили кнопку */
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Main Content */
+.main {
+    padding: 30px 0;
+    min-height: calc(100vh - 80px);
+}
+
+/* Обновляем main-content для увеличенного sidebar */
+.main-content {
+    display: grid;
+    grid-template-columns: 280px 1fr; /* Увеличили ширину sidebar */
+    gap: 25px; /* Увеличили отступ */
+    max-width: 100%;
+    margin: 0;
+    padding: 0 25px; /* Увеличили отступы */
+}
+
+/* Sidebar - увеличиваем размер */
+.sidebar {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(20px);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 25px; /* Увеличили padding */
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+    margin-left: 0;
+    width: 280px; /* Увеличили ширину */
+    margin-right: 0;
+}
+
+/* Content - занимает всё оставшееся пространство */
+.content {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(20px);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 25px; /* Немного уменьшил padding */
+    min-height: 600px;
+    margin-left: 0; /* Убираем левый отступ */
+    flex: 1; /* Занимает всё доступное пространство */
+}
+
+/* Уменьшаем элементы в sidebar для компактности */
+.sidebar-header {
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 15px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Увеличиваем аватар и текст */
+.user-avatar {
+    width: 70px; /* Увеличили аватар */
+    height: 70px;
+    background: var(--gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 28px; /* Увеличили иконку */
+}
+
+.user-details {
+    flex: 1;
+}
+
+.user-name {
+    color: white;
+    font-weight: 600;
+    margin-bottom: 4px;
+    font-size: 18px; /* Увеличили шрифт */
+}
+
+.user-balance {
+    color: var(--secondary-color);
+    font-weight: 600;
+    font-size: 16px; /* Увеличили шрифт */
+}
+
+/* Увеличиваем навигационные ссылки */
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px; /* Увеличили отступы */
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 18px; /* Увеличили padding */
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+    position: relative;
+    font-size: 16px; /* Увеличили шрифт */
+}
+
+.sidebar-link i {
+    font-size: 20px; /* Увеличили иконки */
+    width: 24px;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: rgba(99, 102, 241, 0.2);
+    color: white;
+}
+
+.sidebar-badge {
+    margin-left: auto;
+    background: var(--danger-color);
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Products Grid - 4 карточки в ряд */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 20px;
+}
+
+/* Уменьшаем карточки товаров для лучшего размещения */
+.product-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    transition: var(--transition);
+    position: relative;
+    min-height: 360px; /* Немного уменьшил высоту */
+    display: flex;
+    flex-direction: column;
+}
+
+.product-image {
+    height: 150px; /* Уменьшил высоту изображения */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-image i {
+    font-size: 36px; /* Уменьшил иконку */
+}
+
+.product-info {
+    padding: 14px; /* Уменьшил padding */
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-name {
+    font-size: 14px; /* Уменьшил шрифт */
+    font-weight: 600;
+    color: white;
+    margin-bottom: 6px;
+    line-height: 1.4;
+    height: 40px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.product-description {
+    font-size: 12px; /* Уменьшил шрифт */
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 10px;
+    line-height: 1.4;
+    height: 34px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    flex: 1;
+}
+
+.product-price {
+    font-size: 16px; /* Уменьшил шрифт */
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+}
+
+.product-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 6px;
+}
+
+.btn-sm {
+    padding: 6px 12px; /* Уменьшил кнопки */
+    font-size: 11px;
+}
+
+/* Адаптивность для увеличенного sidebar */
+@media (max-width: 1200px) {
+    .main-content {
+        grid-template-columns: 260px 1fr;
+    }
+    
+    .sidebar {
+        width: 260px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .sidebar {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        padding: 0 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main {
+        padding: 20px 0;
+    }
+    
+    .main-content {
+        padding: 0 10px;
+    }
+    
+    .content {
+        padding: 20px;
+    }
+    
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-content {
+        padding: 0 8px;
+    }
+    
+    .content {
+        padding: 15px;
+    }
+    
+    .products-grid {
+        gap: 12px;
+    }
+}
+
+/* Убираем лишние отступы у container */
+.container {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+}
+.header-content {
+    justify-content: flex-start !important;
+    gap: 20px;
+}
+
+.header-controls {
+    margin-left: 0 !important;
+}
+
+.user-balance:empty {
+    display: none;
+}
+
+/* ДОБАВИТЬ ЭТИ СТИЛИ: */
+
+/* Всегда показываем навигацию и скрываем промпт авторизации */
+
+.sidebar-nav {
+    display: flex !important;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.user-info {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+/* Обновляем стиль для текста "Войдите в аккаунт" */
+.user-name {
+    color: white;
+    font-weight: 600;
+    margin-bottom: 4px;
+    font-size: 18px;
+}
+
+.user-balance:empty {
+    display: none;
+}
+
+/* Стили для подсказок поиска */
+.search-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    margin-top: 5px;
+    z-index: 1000;
+    display: none;
+}
+
+.suggestion-item {
+    padding: 12px 16px;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: var(--transition);
+}
+
+.suggestion-item:hover {
+    background: rgba(99, 102, 241, 0.2);
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+/* Стили для уведомлений */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 16px;
+    margin-bottom: 10px;
+    min-width: 300px;
+    box-shadow: var(--shadow-lg);
+    transform: translateX(400px);
+    transition: transform 0.3s ease;
+    z-index: 4000;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+.notification-icon {
+    font-size: 20px;
+    margin-top: 2px;
+}
+
+.notification-info .notification-icon { color: var(--primary-color); }
+.notification-success .notification-icon { color: var(--success-color); }
+.notification-warning .notification-icon { color: var(--warning-color); }
+.notification-error .notification-icon { color: var(--danger-color); }
+
+.notification-content {
+    flex: 1;
+}
+
+.notification-title {
+    font-weight: 600;
+    color: white;
+    margin-bottom: 4px;
+}
+
+.notification-message {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.notification-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: var(--transition);
+}
+
+.notification-close:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Стили для живого чата */
+.live-chat-modal {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 350px;
+    height: 500px;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    z-index: 10000;
+}
+
+.chat-header {
+    background: var(--primary-color);
+    color: white;
+    padding: 15px;
+    border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.operator-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.operator-avatar {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.operator-name {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.operator-status {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.operator-status.online::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--success-color);
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.close-chat {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 4px;
+    transition: var(--transition);
+}
+
+.close-chat:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.message {
+    max-width: 80%;
+    padding: 10px 15px;
+    border-radius: 18px;
+    position: relative;
+}
+
+.operator-message {
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.1);
+    border-bottom-left-radius: 5px;
+}
+
+.user-message {
+    align-self: flex-end;
+    background: var(--primary-color);
+    border-bottom-right-radius: 5px;
+}
+
+.message-content {
+    margin-bottom: 5px;
+    line-height: 1.4;
+}
+
+.message-time {
+    font-size: 11px;
+    opacity: 0.7;
+    text-align: right;
+}
+
+.chat-input-container {
+    padding: 15px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input {
+    flex: 1;
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    color: white;
+    font-size: 14px;
+}
+
+.chat-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.send-message-btn {
+    width: 45px;
+    height: 45px;
+    background: var(--primary-color);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.send-message-btn:hover {
+    background: var(--primary-dark);
+    transform: scale(1.05);
+}
+
+/* Адаптивность для чата */
+@media (max-width: 768px) {
+    .live-chat-modal {
+        width: calc(100vw - 40px);
+        height: 70vh;
+        bottom: 10px;
+        right: 10px;
+        left: 10px;
+    }
+}
+
+/* Исправления для модального окна поддержки */
+#support-modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: none; /* По умолчанию скрыто */
+    align-items: flex-start;
+    justify-content: center;
+    overflow-y: auto; /* Разрешаем прокрутку внутри модального окна */
+    padding: 20px 0;
+}
+
+#support-modal.active {
+    display: flex;
+}
+
+.support-modal-content {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border-radius: 12px;
+    width: 90%;
+    max-width: 1000px;
+    margin: 20px auto;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    position: relative;
+    max-height: 90vh; /* Ограничиваем высоту */
+    overflow-y: auto; /* Прокрутка внутри контента */
+}
+
+/* Гарантируем что body можно прокручивать когда модальное окно закрыто */
+body {
+    overflow-x: hidden;
+}
+
+body.modal-open {
+    overflow: hidden; /* Блокируем только когда модальное окно открыто */
+}
+
+/* Стили для кнопки Войти в хедере */
+#auth-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+#auth-button:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+/* Стили для промпта авторизации в сайдбаре */
+.sidebar-auth-prompt {
+    display: block;
+    background: linear-gradient(135deg, var(--primary-color, #6c5ce7), #8b5ceb);
+    color: white;
+    padding: 25px 20px;
+    border-radius: 16px;
+    margin: 20px 0;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(139, 92, 235, 0.4);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.sidebar-auth-prompt h4 {
+    margin: 0 0 12px 0;
+    font-size: 18px;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar-auth-prompt p {
+    margin: 0 0 25px 0;
+    font-size: 14px;
+    opacity: 0.95;
+    position: relative;
+    z-index: 1;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+/* Улучшенная кнопка в сайдбаре */
+.sidebar-auth-prompt .btn {
+    background: rgba(255, 255, 255, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    color: white;
+    backdrop-filter: blur(15px);
+    position: relative;
+    z-index: 1;
+    transition: all 0.4s ease;
+    padding: 16px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 12px;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    width: 100%;
+}
+
+.sidebar-auth-prompt .btn:hover {
+    background: rgba(255, 255, 255, 0.35);
+    border-color: rgba(255, 255, 255, 0.6);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Анимация для привлечения внимания */
+@keyframes pulse-glow {
+    0%, 100% {
+        box-shadow: 0 4px 15px rgba(139, 92, 235, 0.4);
+    }
+    50% {
+        box-shadow: 0 4px 20px rgba(139, 92, 235, 0.8), 0 0 30px rgba(139, 92, 235, 0.4);
+    }
+}
+
+.sidebar-auth-prompt .btn {
+    animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* ПРИНУДИТЕЛЬНЫЕ СТИЛИ ДЛЯ ВИДИМОСТИ КНОПОК */
+#auth-button {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 50px;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    position: relative;
+    overflow: hidden;
+    z-index: 100;
+}
+
+#sidebar-login-btn {
+   display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 18px 24px;
+    background: linear-gradient(135deg, var(--primary-color, #667eea) 0%, var(--primary-light, #764ba2) 100%);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius, 12px);
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 
+        0 8px 25px rgba(102, 126, 234, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    letter-spacing: 0.3px;
+    font-family: inherit;
+    min-height: 60px;
+}
+
+/* Гарантируем что кнопки кликабельны */
+.btn {
+    pointer-events: all !important;
+    cursor: pointer !important;
+}
+/* ==================== ИСПРАВЛЕНИЯ ДЛЯ РАБОЧИХ КНОПОК ==================== */
+
+/* Гарантируем видимость и работоспособность кнопок */
+#auth-button {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    font-size: 14px;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: all !important;
+    position: relative;
+    z-index: 100;
+}
+
+#auth-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+#auth-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+/* Кнопка входа в сайдбаре */
+#sidebar-login-btn {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px 24px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 16px;
+    color: white;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 
+        0 8px 25px rgba(102, 126, 234, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    min-height: 60px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#sidebar-login-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#sidebar-login-btn::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.3) 1%, transparent 1%);
+    background-size: 10px 10px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    animation: float 6s ease-in-out infinite;
+}
+
+#sidebar-login-btn:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 
+        0 15px 35px rgba(102, 126, 234, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+#sidebar-login-btn:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 
+        0 15px 35px rgba(102, 126, 234, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+#sidebar-login-btn:hover::before {
+    opacity: 1;
+}
+
+#sidebar-login-btn:hover::after {
+    opacity: 0.1;
+}
+
+#sidebar-login-btn:active {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 
+        0 8px 20px rgba(102, 126, 234, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+#sidebar-login-btn i {
+    font-size: 18px;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+}
+
+#sidebar-login-btn:hover i {
+    transform: scale(1.2) rotate(5deg);
+}
+
+#sidebar-login-btn span {
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Анимация пульсации для привлечения внимания */
+@keyframes gentle-pulse {
+    0%, 100% {
+        box-shadow: 
+            0 8px 25px rgba(102, 126, 234, 0.4),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+    50% {
+        box-shadow: 
+            0 8px 30px rgba(102, 126, 234, 0.7),
+            0 0 30px rgba(102, 126, 234, 0.3),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+}
+
+#sidebar-login-btn {
+    animation: gentle-pulse 3s ease-in-out infinite;
+}
+
+/* Анимация левитации */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(180deg);
+    }
+}
+
+/* Улучшенный контейнер для кнопки в сайдбаре */
+.sidebar-auth-prompt {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 25px 20px;
+    margin: 20px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.sidebar-auth-prompt::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, transparent 50%);
+    z-index: 1;
+}
+
+.sidebar-auth-prompt h4 {
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 2;
+}
+
+.sidebar-auth-prompt p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+    position: relative;
+    z-index: 2;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+    #auth-button {
+        padding: 10px 18px;
+        font-size: 13px;
+    }
+    
+    #auth-button span {
+        display: none; /* Скрываем текст на мобильных */
+    }
+    
+    #auth-button i {
+        margin-right: 0;
+    }
+    
+    #sidebar-login-btn {
+        padding: 16px 20px;
+        font-size: 15px;
+        min-height: 56px;
+    }
+    
+    .sidebar-auth-prompt {
+        margin: 15px 10px;
+        padding: 20px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    #auth-button {
+        padding: 8px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        justify-content: center;
+    }
+    
+    #sidebar-login-btn {
+        padding: 14px 18px;
+        font-size: 14px;
+        min-height: 52px;
+    }
+    
+    .sidebar-auth-prompt {
+        margin: 10px 5px;
+        padding: 18px 12px;
+    }
+}
+
+/* Гарантируем видимость и кликабельность */
+#auth-button,
+#sidebar-login-btn {
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: all !important;
+}
+
+/* ПОКАЗЫВАТЬ ОБЕ КНОПКИ ПОДДЕРЖКИ */
+#header-support-button,
+#sidebar-support-button {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: all !important;
+    position: relative;
+    z-index: 100;
+}
+
+#header-support-button:hover,
+#sidebar-support-button:hover {
+    background: rgba(99, 102, 241, 0.2);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Анимация для привлечения внимания */
+@keyframes pulse-gentle {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+.pulse-gentle {
+    animation: pulse-gentle 2s ease-in-out infinite;
+}
+
+/* Гарантируем кликабельность всех кнопок */
+.btn, .nav-link, .sidebar-link, .auth-method-btn {
+    pointer-events: all !important;
+    cursor: pointer !important;
+}
+
+/* Исправление уровней наложения */
+.modal {
+    z-index: 20000 !important; /* Было 1000 или 10000, нужно больше чем у кнопок */
+}
+
+.modal-content {
+    z-index: 20001 !important;
+}
+
+.toast {
+    z-index: 21000 !important; /* Уведомления поверх всего */
+}
+
+/* Исправляем перекрытие кнопок в карточках */
+.product-card .product-actions .btn {
+    z-index: 10 !important; /* Снижаем с 10000, так как это перекрывает модалки */
+}
+
+/* Исправления для сайдбара */
+.sidebar.unauthenticated .sidebar-auth-prompt {
+    display: block !important;
+}
+
+.sidebar.authenticated .sidebar-auth-prompt {
+    display: none !important;
+}
+
+/* Гарантируем что кнопки не перекрываются */
+.header-controls {
+    position: relative;
+    z-index: 1000;
+}
+
+.nav-menu {
+    position: relative;
+    z-index: 1000;
+}
+
+/* Убедимся что все элементы видны */
+#auth-button,
+#sidebar-login-btn,
+#header-support-button,
+#sidebar-support-button {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* ЭКСТРЕННЫЙ ФИКС ДЛЯ МОДАЛЬНЫХ ОКОН */
+#auth-modal {
+    display: none !important;
+    position: fixed !important;
+    z-index: 99999 !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background-color: rgba(0, 0, 0, 0.9) !important;
+    align-items: center !important;
+    justify-content: center !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+#auth-modal[style*="display: flex"] {
+    display: flex !important;
+}
+
+.auth-modal-content {
+    background: #1a1a2e !important;
+    border-radius: 16px !important;
+    width: 90% !important;
+    max-width: 400px !important;
+    margin: 20px !important;
+    border: 2px solid #6366f1 !important;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5) !important;
+    position: relative !important;
+    z-index: 100000 !important;
+    transform: scale(1) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Гарантируем что контент модального окна виден */
+.modal-body {
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: block !important;
+}
+
+/* Убираем возможные анимации которые мешают */
+.modal-content {
+    transform: scale(1) !important;
+    opacity: 1 !important;
+}
+
+/* Стили для новых шагов авторизации */
+.auth-step {
+    animation: fadeIn 0.3s ease;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--border-radius);
+    color: white;
+    font-size: 14px;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Адаптивность для модального окна */
+@media (max-width: 480px) {
+    .auth-modal-content {
+        margin: 10px;
+        width: calc(100% - 20px);
+    }
+    
+    .form-control {
+        padding: 10px 14px;
+        font-size: 16px; /* Увеличиваем для мобильных */
+    }
+}
+
+/* ==================== НОВЫЕ СТИЛИ ДЛЯ КНОПОК ПОДДЕРЖКИ ==================== */
+
+.support-nav-link,
+.support-sidebar-link {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    color: rgba(255, 255, 255, 0.9) !important;
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    transition: all 0.3s ease;
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    position: relative;
+    z-index: 100;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: all !important;
+}
+
+.support-nav-link:hover,
+.support-sidebar-link:hover {
+    background: rgba(99, 102, 241, 0.2);
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    border-color: rgba(99, 102, 241, 0.5);
+}
+
+.support-nav-link i,
+.support-sidebar-link i {
+    color: var(--primary-color);
+    font-size: 16px;
+}
+
+
+.support-nav-link,
+.support-sidebar-link {
+    animation: support-pulse 2s infinite;
+}
+
+/* Гарантируем видимость на всех устройствах */
+@media (max-width: 768px) {
+    .support-nav-link,
+    .support-sidebar-link {
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+    
+    .support-nav-link span,
+    .support-sidebar-link span {
+        display: inline !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .support-nav-link,
+    .support-sidebar-link {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+}
+
+/* ==================== ИСПРАВЛЕНИЯ ДЛЯ ЯЗЫКА И ВАЛЮТЫ ==================== */
+
+/* Гарантируем правильное отображение выбранных языков и валют */
+.dropdown-item.active {
+    background: rgba(99, 102, 241, 0.3) !important;
+    color: white !important;
+}
+
+.dropdown-item.active .fa-check {
+    display: inline-block !important;
+    color: var(--primary-color) !important;
+}
+
+.dropdown-item:not(.active) .fa-check {
+    display: none !important;
+}
+
+/* Убираем мигание кнопок */
+#auth-button,
+#sidebar-login-btn,
+.support-nav-link,
+.support-sidebar-link {
+    animation: none !important;
+    transition: all 0.3s ease !important;
+}
+
+/* Исправляем позиционирование кнопки Вход */
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-left: auto;
+}
+
+#auth-button {
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+    flex-shrink: 0;
+}
+
+/* Убираем анимации пульсации */
+@keyframes gentle-pulse {
+    0%, 100% { 
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+    50% { 
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+}
+
+@keyframes support-pulse {
+    0%, 100% { 
+        box-shadow: none;
+    }
+    50% { 
+        box-shadow: none;
+    }
+}
+
+/* Гарантируем стабильность кнопки в сайдбаре */
+#sidebar-login-btn {
+    animation: none !important;
+    transform: none !important;
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4) !important;
+}
+
+#sidebar-login-btn:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 12px 30px rgba(102, 126, 234, 0.6) !important;
+}
+
+/* Фикс для dropdown меню */
+.dropdown-menu {
+    min-width: 200px;
+}
+
+.dropdown-item {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Улучшаем видимость активных элементов */
+.language-selector.active,
+.currency-selector.active {
+    border-color: var(--primary-color) !important;
+    background: rgba(99, 102, 241, 0.1) !important;
+}
+
+/* ==================== СТИЛИ ДЛЯ АВТОРИЗАЦИИ ==================== */
+
+/* Элементы только для неавторизованных */
+.unauthenticated-only {
+    display: block !important;
+}
+
+.authenticated-only {
+    display: none !important;
+}
+
+/* Элементы только для авторизованных */
+.sidebar.authenticated .unauthenticated-only {
+    display: none !important;
+}
+
+.sidebar.authenticated .authenticated-only {
+    display: block !important;
+}
+
+.sidebar.unauthenticated .unauthenticated-only {
+    display: block !important;
+}
+
+.sidebar.unauthenticated .authenticated-only {
+    display: none !important;
+}
+
+/* Скрываем страницы профиля и баланса для неавторизованных */
+.page.requires-auth {
+    display: none !important;
+}
+
+.sidebar.unauthenticated .sidebar-link[data-page="balance"],
+.sidebar.unauthenticated .sidebar-link[data-page="profile"] {
+    display: none !important;
+}
+
+/* ==================== ИСПРАВЛЕНИЯ ДЛЯ КНОПКИ ПОДДЕРЖКИ ==================== */
+
+/* Кнопка поддержки в хедере */
+.support-nav-link {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    color: rgba(255, 255, 255, 0.8) !important;
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+    background: transparent !important;
+    border: none !important;
+    position: relative;
+    z-index: 100;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: all !important;
+    font-weight: 500;
+}
+
+.support-nav-link:hover,
+.support-nav-link.active {
+    background: rgba(99, 102, 241, 0.2) !important;
+    color: white !important;
+    transform: translateY(-1px);
+}
+
+/* Кнопка поддержки в сайдбаре */
+.support-sidebar-link {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    color: rgba(255, 255, 255, 0.8) !important;
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+    background: transparent !important;
+    border: none !important;
+    position: relative;
+    font-weight: 500;
+}
+
+.support-sidebar-link:hover,
+.support-sidebar-link.active {
+    background: rgba(99, 102, 241, 0.2) !important;
+    color: white !important;
+    transform: translateX(5px);
+}
+
+/* Убираем специальные стили для кнопок поддержки */
+.support-nav-link,
+.support-sidebar-link {
+    animation: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: transparent !important;
+}
+
+/* Иконки поддержки */
+.support-nav-link i,
+.support-sidebar-link i {
+    color: rgba(255, 255, 255, 0.8) !important;
+    transition: var(--transition);
+}
+
+.support-nav-link:hover i,
+.support-sidebar-link:hover i,
+.support-nav-link.active i,
+.support-sidebar-link.active i {
+    color: white !important;
+}
+
+/* Гарантируем одинаковые стили с другими навигационными кнопками */
+.nav-link,
+.support-nav-link {
+    background: transparent !important;
+    border: none !important;
+    margin: 0 !important;
+}
+
+.nav-link:hover,
+.nav-link.active,
+.support-nav-link:hover,
+.support-nav-link.active {
+    background: rgba(99, 102, 241, 0.2) !important;
+    color: white !important;
+}
+
+.sidebar-link,
+.support-sidebar-link {
+    background: transparent !important;
+    border: none !important;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active,
+.support-sidebar-link:hover,
+.support-sidebar-link.active {
+    background: rgba(99, 102, 241, 0.2) !important;
+    color: white !important;
+}
+
+/* Убираем любые особые обработки для кнопок поддержки */
+.btn-telegram,
+.btn-email,
+.btn-chat {
+    /* Стили для кнопок внутри модального окна поддержки остаются без изменений */
+}
+
+/* ==================== СТИЛИ ДЛЯ SMS РЕГИСТРАЦИИ ==================== */
+
+.auth-step {
+    display: none;
+}
+
+.auth-step.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.auth-back {
+    margin-bottom: 20px;
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.auth-divider span {
+    padding: 0 15px;
+    font-size: 14px;
+}
+
+.quick-register {
+    text-align: center;
+}
+
+.quick-register h4 {
+    color: white;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.auth-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.auth-method-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--border-radius);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.auth-method-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.auth-method-btn i {
+    font-size: 18px;
+    color: var(--primary-color);
+}
+
+/* SMS код ввод */
+.sms-verification {
+    margin: 25px 0;
+}
+
+.sms-code-input {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.sms-digit {
+    width: 50px;
+    height: 60px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.sms-digit:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    transform: scale(1.05);
+}
+
+.sms-digit.filled {
+    border-color: var(--success-color);
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.code-info {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius);
+}
+
+.code-info p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+#phone-display {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.code-timer {
+    text-align: center;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+#resend-sms {
+    margin-top: 10px;
+}
+
+/* Индикатор силы пароля */
+.password-strength {
+    margin-top: 10px;
+}
+
+.strength-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+.strength-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+.strength-fill.weak {
+    width: 33%;
+    background: var(--danger-color);
+}
+
+.strength-fill.medium {
+    width: 66%;
+    background: var(--warning-color);
+}
+
+.strength-fill.strong {
+    width: 100%;
+    background: var(--success-color);
+}
+
+.strength-text {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.password-match {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--success-color);
+}
+
+.password-match.show {
+    display: flex;
+}
+
+.password-match i {
+    font-size: 14px;
+}
+
+.form-helper {
+    margin-top: 8px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Стили для полей ввода SMS кода */
+.sms-digit.filled {
+    border-color: var(--success-color);
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.sms-digit.error {
+    border-color: var(--danger-color);
+    background: rgba(239, 68, 68, 0.1);
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Стили для таймера */
+.code-timer {
+    text-align: center;
+    margin: 15px 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+#resend-code {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 14px;
+}
+
+#resend-code:hover {
+    color: var(--primary-light);
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 480px) {
+    .sms-digit {
+        width: 40px;
+        height: 50px;
+        font-size: 20px;
+    }
+    
+    .sms-code-input {
+        gap: 8px;
+    }
+}
+
+/* Стили для шагов авторизации */
+.auth-step {
+    animation: fadeIn 0.3s ease;
+}
+
+.auth-back {
+    margin-bottom: 20px;
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.auth-divider span {
+    padding: 0 15px;
+    font-size: 14px;
+}
+
+.quick-register {
+    text-align: center;
+}
+
+.quick-register h4 {
+    color: white;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.auth-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.auth-method-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--border-radius);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.auth-method-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.auth-method-btn i {
+    font-size: 18px;
+    color: var(--primary-color);
+}
+
+.code-info {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius);
+}
+
+.code-info p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Стили для полей ввода SMS кода */
+.sms-digit.filled {
+    border-color: var(--success-color);
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.sms-digit.error {
+    border-color: var(--danger-color);
+    background: rgba(239, 68, 68, 0.1);
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Стили для таймера */
+.code-timer {
+    text-align: center;
+    margin: 15px 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+#resend-code {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 14px;
+}
+
+#resend-code:hover {
+    color: var(--primary-light);
+}
+
+/* Стили для шагов авторизации */
+.auth-step {
+    animation: fadeIn 0.3s ease;
+}
+
+.auth-back {
+    margin-bottom: 20px;
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.auth-divider span {
+    padding: 0 15px;
+    font-size: 14px;
+}
+
+.quick-register {
+    text-align: center;
+}
+
+.quick-register h4 {
+    color: white;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.auth-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.auth-method-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--border-radius);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.auth-method-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.auth-method-btn i {
+    font-size: 18px;
+    color: var(--primary-color);
+}
+
+.code-info {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius);
+}
+
+.code-info p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 480px) {
+    .sms-digit {
+        width: 40px;
+        height: 50px;
+        font-size: 20px;
+    }
+    
+    .sms-code-input {
+        gap: 8px;
+    }
+}
+
+/* Управление видимостью для авторизации */
+.authenticated-only {
+    display: none;
+}
+
+.unauthenticated-only {
+    display: block;
+}
+
+.sidebar.authenticated .authenticated-only {
+    display: flex;
+}
+
+.sidebar.authenticated .unauthenticated-only {
+    display: none;
+}
+
+.sidebar.unauthenticated .authenticated-only {
+    display: none;
+}
+
+.sidebar.unauthenticated .unauthenticated-only {
+    display: block;
+}
+
+/* Скрываем защищенные страницы для неавторизованных */
+.sidebar.unauthenticated .requires-auth {
+    display: none !important;
+}
+
+/* Стили для обязательных полей и ошибок */
+.required::after {
+    content: " *";
+    color: var(--danger-color);
+}
+
+.error-message {
+    color: var(--danger-color);
+    font-size: 12px;
+    margin-top: 5px;
+    display: none;
+}
+
+.form-control.error {
+    border-color: var(--danger-color);
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+}
+
+.form-control.valid {
+    border-color: var(--success-color);
+}
+
+/* Стили для кнопки профиля */
+#profile-button {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+#profile-button:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.authenticated #profile-button {
+    display: flex;
+}
+
+.authenticated #auth-button {
+    display: none;
+}
+
+/* Стили для кнопки Купить */
+.buy-now-btn {
+    background: linear-gradient(135deg, #10b981, #059669) !important;
+    border: none !important;
+    color: white !important;
+}
+
+.buy-now-btn:hover {
+    background: linear-gradient(135deg, #059669, #047857) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+/* Адаптивность для кнопок товаров */
+@media (max-width: 480px) {
+    .product-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .buy-now-btn,
+    .add-to-cart {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Стили для быстрой оплаты */
+.quick-payment-form {
+    color: white;
+}
+
+.payment-header {
+    margin-bottom: 20px;
+}
+
+.product-payment-preview {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.product-payment-image {
+    width: 60px;
+    height: 60px;
+    background: var(--gradient);
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+}
+
+.product-payment-info {
+    flex: 1;
+}
+
+.product-payment-info h4 {
+    color: white;
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+
+.product-payment-description {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.product-payment-price {
+    color: var(--secondary-color);
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.payment-methods-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.payment-method-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.payment-method-card:hover {
+    border-color: rgba(99, 102, 241, 0.3);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.payment-method-card.selected {
+    border-color: var(--primary-color);
+    background: rgba(99, 102, 241, 0.1);
+}
+
+.method-icon {
+    font-size: 24px;
+    width: 40px;
+    text-align: center;
+}
+
+.method-info {
+    flex: 1;
+}
+
+.method-name {
+    color: white;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.method-description {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 12px;
+}
+
+.method-check {
+    color: var(--primary-color);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.payment-method-card.selected .method-check {
+    opacity: 1;
+}
+
+.payment-actions {
+    margin-top: 25px;
+}
+
+.total-amount {
+    color: var(--secondary-color);
+    font-weight: 700;
+    font-size: 20px;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+    .product-payment-preview {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .payment-method-card {
+        padding: 12px;
+    }
+    
+    .method-icon {
+        font-size: 20px;
+        width: 30px;
+    }
+}
+
+/* Стили для кнопок товаров */
+.product-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: auto;
+}
+
+.product-actions .btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px 6px;
+    font-size: 11px;
+    min-height: 32px;
+}
+
+.product-actions .btn-sm {
+    padding: 6px 8px;
+}
+
+.favorite-btn {
+    flex: 0 0 auto !important;
+    width: 32px !important;
+    min-width: 32px !important;
+}
+
+.favorite-btn i {
+    transition: all 0.3s ease;
+}
+
+.favorite-btn:hover i {
+    transform: scale(1.2);
+}
+
+.remove-from-favorites {
+    background: rgba(239, 68, 68, 0.1) !important;
+    border-color: rgba(239, 68, 68, 0.3) !important;
+}
+
+.remove-from-favorites:hover {
+    background: rgba(239, 68, 68, 0.2) !important;
+    border-color: rgba(239, 68, 68, 0.5) !important;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 480px) {
+    .product-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .product-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .favorite-btn {
+        width: 100% !important;
+        min-width: auto !important;
+    }
+}
+
+/* Гарантируем что все кнопки кликабельны */
+.btn, .nav-link, .sidebar-link, .category-btn, 
+.product-card, .add-to-cart, .favorite-btn, 
+.buy-now-btn, .remove-from-favorites {
+    pointer-events: all !important;
+    cursor: pointer !important;
+    user-select: none !important;
+    position: relative;
+    z-index: 10;
+}
+
+/* Предотвращаем перекрытие событий */
+.product-card * {
+    pointer-events: auto !important;
+}
+
+/* Кнопки в карточках товаров */
+.product-actions .btn {
+    position: relative;
+    z-index: 1000 !important;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 10px;
+    font-size: 12px;
+}
+
+/* Анимация для обратной связи */
+.btn:active {
+    transform: scale(0.95) !important;
+}
+
+/* Улучшаем видимость состояний избранного */
+.favorite-btn .fa-heart {
+    transition: all 0.3s ease;
+}
+
+.remove-from-favorites .fa-heart {
+    color: #ef4444 !important;
+    animation: heartBeat 0.5s ease;
+}
+
+@keyframes heartBeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* ЭКСТРЕННЫЕ ИСПРАВЛЕНИЯ ДЛЯ КЛИКАБЕЛЬНОСТИ */
+.btn, .nav-link, .sidebar-link, .category-btn, 
+.product-card, .add-to-cart, .favorite-btn, 
+.buy-now-btn, .remove-from-favorites, .quantity-btn,
+.remove-from-cart, #checkout-btn {
+    pointer-events: all !important;
+    cursor: pointer !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+}
+
+/* Гарантируем что кнопки не перекрыты */
+.product-actions .btn {
+    position: relative;
+    z-index: 1000 !important;
+}
+
+.product-card * {
+    pointer-events: auto !important;
+}
+
+/* Анимации для обратной связи */
+.btn:active {
+    transform: scale(0.95) !important;
+}
+
+.favorite-btn .fa-heart {
+    transition: all 0.3s ease;
+}
+
+.remove-from-favorites .fa-heart {
+    color: #ef4444 !important;
+    animation: heartBeat 0.5s ease;
+}
+
+@keyframes heartBeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* ЭКСТРЕННЫЕ ИСПРАВЛЕНИЯ ДЛЯ КЛИКАБЕЛЬНОСТИ */
+.add-to-cart, .buy-now-btn, .favorite-btn {
+    pointer-events: all !important;
+    cursor: pointer !important;
+    position: relative !important;
+    z-index: 9999 !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+}
+
+/* Гарантируем что кнопки видны и кликабельны */
+.product-actions .btn {
+    position: relative !important;
+    z-index: 10000 !important;
+    pointer-events: auto !important;
+}
+
+/* Предотвращаем любые перекрытия */
+.product-card * {
+    pointer-events: auto !important;
+}
+
+/* Анимация для обратной связи */
+.btn:active {
+    transform: scale(0.95) !important;
+    transition: transform 0.1s ease !important;
+}
+
+/* Стили для быстрого просмотра корзины */
+.cart-quick-preview {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    padding: 15px 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    z-index: 9999;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cart-quick-preview.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.preview-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.preview-content i {
+    font-size: 20px;
+}
+
+.preview-content span {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.preview-content .btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+.preview-content .btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Стили для элементов корзины */
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 10px;
+}
+
+.cart-item-image {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    overflow: hidden;
+}
+
+.cart-item-details {
+    flex: 1;
+}
+
+.cart-item-name {
+    font-weight: 600;
+    color: white;
+    margin-bottom: 4px;
+}
+
+.cart-item-price {
+    color: var(--secondary-color);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-display {
+    min-width: 30px;
+    text-align: center;
+    font-weight: 600;
+    color: white;
+}
+
+.quantity-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: transparent;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.quantity-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.remove-from-cart {
+    margin-left: 10px;
+}
+
+/* Стили для кнопок корзины */
+.quantity-btn:disabled {
+    cursor: not-allowed !important;
+    background-color: #f3f4f6 !important;
+}
+
+.quantity-btn:disabled:hover {
+    background-color: #f3f4f6 !important;
+}
+
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-display {
+    min-width: 30px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.remove-from-cart:hover {
+    background-color: #dc2626 !important;
+    color: white !important;
+    transform: scale(1.05);
+}
+
+/* Анимация обновления количества */
+@keyframes quantityChange {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.quantity-display.changed {
+    animation: quantityChange 0.3s ease;
+}
+
+/* ==================== СТИЛИ ДЛЯ СТРАНИЦЫ ОПЛАТЫ ==================== */
+
+.payment-container {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 30px;
+    padding: 20px 0;
+}
+
+@media (max-width: 900px) {
+    .payment-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.order-info {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: var(--border-radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.order-info h2 {
+    color: white;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+}
+
+/* Стили для отображения суммы в order-details */
+.order-details {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    margin-bottom: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.order-item:last-child {
+    border-bottom: none;
+}
+
+.order-item.total {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: white;
+    padding-top: 15px;
+    margin-top: 10px;
+}
+
+.total-price {
+    color: var(--secondary-color);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+/* Стили для промокода */
+.promo-code-section {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.promo-code-section h3 {
+    color: white;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+}
+
+.promo-input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.promo-input-group input {
+    flex: 1;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--border-radius);
+    color: white;
+    font-size: 14px;
+}
+
+.promo-message {
+    font-size: 14px;
+    padding: 8px 12px;
+    border-radius: var(--border-radius);
+    display: none;
+}
+
+.promo-message.success {
+    display: block;
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--success-color);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.promo-message.error {
+    display: block;
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--danger-color);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.method-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 5px;
+    border-radius: var(--border-radius);
+}
+
+.method-tab {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    background: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.method-tab:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.method-tab.active {
+    background: rgba(99, 102, 241, 0.2);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.method-panel {
+    display: none;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: var(--border-radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 25px;
+}
+
+.method-panel.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+.qr-container {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    border: 2px dashed rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    min-height: 300px;
+}
+
+.qr-placeholder {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.qr-placeholder i {
+    font-size: 80px;
+    color: rgba(255, 255, 255, 0.3);
+    margin-bottom: 20px;
+}
+
+#qr-image {
+    max-width: 250px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.qr-instructions {
+    background: rgba(99, 102, 241, 0.1);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    margin-bottom: 25px;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.qr-instructions h3 {
+    color: white;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.qr-instructions ol {
+    padding-left: 20px;
+}
+
+.qr-instructions li {
+    margin-bottom: 8px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.card-form .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.phone-info {
+    background: rgba(245, 158, 11, 0.1);
+    padding: 15px;
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    margin-top: 20px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.payment-status {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: var(--border-radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.status-container {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 20px;
+    border-radius: var(--border-radius);
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    padding: 15px;
+    border-radius: var(--border-radius);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.status-dot.pending { background: #fdcb6e; }
+.status-dot.processing { background: #0984e3; }
+.status-dot.success { background: #00b894; }
+.status-dot.error { background: #d63031; }
+
+#status-text {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: white;
+}
+
+.status-details p {
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+}
+
+/* Стили для полей ввода */
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--border-radius);
+    color: white;
+    font-size: 14px;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.form-group input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* ==================== СТИЛИ ДЛЯ СТРАНИЦЫ ОПЛАТЫ ==================== */
+#payment-page {
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+
+#payment-page.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+    animation: fadeIn 0.5s ease;
+}
+
+.payment-container {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 30px;
+    padding: 20px 0;
+}
+
+@media (max-width: 900px) {
+    .payment-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.order-info {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: var(--border-radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    height: fit-content;
+    position: sticky;
+    top: 120px;
+}
+
+.order-info h2 {
+    color: white;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+}
+
+.order-details {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    margin-bottom: 25px;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.order-item:last-child {
+    border-bottom: none;
+}
+
+.order-item.total {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: white;
+    padding-top: 15px;
+    margin-top: 10px;
+}
+
+.total-price {
+    color: var(--secondary-color);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.promo-code-section {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.promo-code-section h3 {
+    color: white;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+}
+
+.promo-input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.promo-input-group input {
+    flex: 1;
+}
+
+.promo-message {
+    font-size: 14px;
+    padding: 8px 12px;
+    border-radius: var(--border-radius);
+    display: none;
+}
+
+.promo-message.success {
+    display: block;
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--success-color);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.promo-message.error {
+    display: block;
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--danger-color);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.payment-methods-tabs {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.method-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 5px;
+    border-radius: var(--border-radius);
+}
+
+.method-tab {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    background: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.method-tab:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.method-tab.active {
+    background: rgba(99, 102, 241, 0.2);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.method-panel {
+    display: none;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: var(--border-radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 25px;
+}
+
+.method-panel.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+.qr-container {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    border: 2px dashed rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    min-height: 300px;
+}
+
+#qr-placeholder {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+#qr-placeholder i {
+    font-size: 80px;
+    color: rgba(255, 255, 255, 0.3);
+    margin-bottom: 20px;
+}
+
+#qr-image {
+    max-width: 250px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.qr-instructions {
+    background: rgba(99, 102, 241, 0.1);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    margin-bottom: 25px;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.qr-instructions h3 {
+    color: white;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.qr-instructions ol {
+    padding-left: 20px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.qr-instructions li {
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.card-form .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.phone-info {
+    background: rgba(245, 158, 11, 0.1);
+    padding: 15px;
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    margin-top: 20px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.payment-status {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: var(--border-radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.status-container {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 20px;
+    border-radius: var(--border-radius);
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    padding: 15px;
+    border-radius: var(--border-radius);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.status-dot.pending { background: #fdcb6e; }
+.status-dot.processing { background: #0984e3; }
+.status-dot.success { background: #00b894; }
+.status-dot.error { background: #d63031; }
+
+#status-text {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: white;
+}
+
+.status-details p {
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+}
+
+/* Убедитесь что canvas для QR-кода виден */
+#qr-canvas {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    max-width: 100%;
+}
+
+/* Стили для полей ввода */
+.payment-container input,
+.payment-container select {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--border-radius);
+    color: white;
+    font-size: 14px;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+.payment-container input:focus,
+.payment-container select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.payment-container input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Кнопка "Назад в корзину" */
+
+#back-to-cart {
+    display: inline-flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    z-index: 100;
+}
+
+#back-to-cart:hover {
+    background: rgba(99, 102, 241, 0.1);
+}
+
+/* ГАРАНТИРОВАННОЕ УПРАВЛЕНИЕ ВИДИМОСТЬЮ СТРАНИЦ */
+.page {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: opacity 0.3s ease !important;
+}
+
+.page.active {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    animation: fadeIn 0.5s ease !important;
+}
+
+/* Анимация появления */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Специально для страницы оплаты - приоритет */
+#payment-page {
+    display: none;
+}
+
+#payment-page.active {
+    display: block !important;
+    position: relative;
+    z-index: 1000;
+}
+
+/* ==================== ИСПРАВЛЕНИЯ ДЛЯ СТРАНИЦЫ ОПЛАТЫ ==================== */
+
+#payment-page {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.payment-container {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 30px;
+    padding: 20px 0;
+    flex: 1;
+    min-height: 0; /* Важно для предотвращения переполнения */
+}
+
+@media (max-width: 900px) {
+    .payment-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+/* Левая колонка - информация о заказе */
+.order-info {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: var(--border-radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    height: fit-content;
+    position: sticky;
+    top: 120px;
+    max-height: calc(100vh - 160px);
+    overflow-y: auto;
+}
+
+/* Детали заказа */
+.order-details {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    margin-bottom: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    min-height: 44px;
+}
+
+.order-item:last-child {
+    border-bottom: none;
+}
+
+.order-item.total {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: white;
+    padding-top: 15px;
+    margin-top: 10px;
+    border-top: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.total-price {
+    color: var(--secondary-color);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+/* Правая колонка - методы оплаты */
+.payment-methods {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: var(--border-radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    min-height: 0; /* Важно! */
+}
+
+/* Контейнеры методов оплаты */
+.method-panel {
+    display: none;
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+    padding: 20px;
+}
+
+.method-panel.active {
+    display: flex;
+    flex-direction: column;
+    animation: fadeIn 0.5s ease;
+}
+
+/* QR контейнер */
+.qr-container {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    border: 2px dashed rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    flex-shrink: 0;
+}
+
+/* Формы оплаты */
+.card-form, #phone-method, #qr-method {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+/* Улучшаем скроллинг */
+.method-panel {
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-color) rgba(255, 255, 255, 0.1);
+}
+
+.method-panel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.method-panel::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+.method-panel::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 3px;
+}
+
+/* Исправляем перекрытие */
+.order-info,
+.payment-methods {
+    box-sizing: border-box;
+}
+
+/* Гарантируем что элементы не выходят за границы */
+.order-info *,
+.payment-methods * {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+    .payment-container {
+        padding: 10px;
+        gap: 15px;
+    }
+    
+    .order-info,
+    .payment-methods {
+        padding: 15px;
+        position: static;
+        max-height: none;
+    }
+    
+    .order-details {
+        padding: 15px;
+    }
+    
+    .order-item {
+        padding: 10px 0;
+        font-size: 14px;
+    }
+    
+    .order-item.total {
+        font-size: 1.1rem;
+    }
+    
+    .total-price {
+        font-size: 1.2rem;
+    }
+}
+
+/* Исправляем высоту для контента */
+.page-header {
+    margin-bottom: 20px;
+    flex-shrink: 0;
+}
+
+/* Улучшаем кнопки */
+.method-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+}
+
+.method-tab {
+    flex: 1;
+    min-width: 120px;
+    padding: 12px 15px;
+    text-align: center;
+}
+
+/* Промо-секция */
+.promo-code-section {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    flex-shrink: 0;
+}
+
+/* Статус платежа */
+.payment-status {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    flex-shrink: 0;
+}
+
+/* ГАРАНТИРОВАННЫЕ ФИКСЫ ДЛЯ ПЕРЕКРЫТИЯ */
+#payment-page {
+    overflow: visible !important;
+}
+
+.payment-container > * {
+    overflow: visible !important;
+}
+
+/* Фикс для переполнения текста */
+.order-item span {
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Выравнивание цен */
+.order-item span:last-child {
+    text-align: right;
+    min-width: 80px;
+    margin-left: 10px;
+}
+
+/* Обновленные стили для бейджей */
+.badge, .sidebar-badge {
+    background: var(--danger-color); /* Красный цвет */
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex; /* Важно для центровки текста */
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 10;
+}
+
+/* Для сайдбара позиционирование может отличаться */
+.sidebar-badge {
+    position: relative;
+    top: auto;
+    right: auto;
+    margin-left: auto; /* Прижимаем к правому краю flex-контейнера */
+}
+
+/* Анимация при обновлении (pulse) */
+@keyframes badgePulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.5); }
+    100% { transform: scale(1); }
+}
+
+.badge.updated, .sidebar-badge.updated {
+    animation: badgePulse 0.3s ease;
+}
+
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.btn-outline-danger {
+    color: #dc3545;
+    border: 1px solid #dc3545;
+    background: transparent;
+    padding: 5px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-outline-danger:hover {
+    background: #dc3545;
+    color: white;
+}
+
+/* В конец styles.css */
+
+/* Принудительно показываем меню, когда есть класс show */
+.dropdown-menu.show {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    background-color: #1e293b !important;
+    border: 1px solid #475569 !important;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.5) !important;
+}
+
+/* Гарантируем, что кнопка кликабельна */
+.language-selector, 
+.currency-selector {
+    pointer-events: auto !important;
+    position: relative;
+    z-index: 10001; /* Чуть выше хедера */
+}
+
+/* Исправление для мобильных, чтобы меню не улетало */
+.dropdown {
+    position: relative !important;
+    overflow: visible !important;
+}
+
+
+/* Стили для элементов корзины */
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: transparent;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.quantity-btn:hover:not(:disabled) {
+    border-color: var(--primary-color);
+    background: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.quantity-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.quantity-display {
+    min-width: 40px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 16px;
+    color: white;
+}
+
+.remove-from-cart {
+    background: rgba(239, 68, 68, 0.2) !important;
+    border: 1px solid rgba(239, 68, 68, 0.3) !important;
+    color: #ef4444 !important;
+}
+
+.remove-from-cart:hover {
+    background: rgba(239, 68, 68, 0.3) !important;
+    border-color: #ef4444 !important;
+    color: white !important;
+    transform: scale(1.05);
+}
+
+/* Анимация для изменения количества */
+@keyframes quantityUpdate {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.quantity-display.updated {
+    animation: quantityUpdate 0.3s ease;
+}
+
+
+/* Стили для отладки */
+.debug-border {
+    border: 3px solid red !important;
+}
+
+.debug-bg {
+    background: rgba(255, 0, 0, 0.1) !important;
+}
+
+.debug-highlight {
+    animation: debugPulse 1s infinite;
+}
+
+@keyframes debugPulse {
+    0%, 100% { background: rgba(255, 0, 0, 0.1); }
+    50% { background: rgba(255, 0, 0, 0.3); }
+}
+
+
+
+/* ==================== АДАПТИВНЫЕ СТИЛИ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ ==================== */
+
+/* Общие адаптивные исправления */
+@media (max-width: 1200px) {
+    .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+    
+    .main-content {
+        grid-template-columns: 260px 1fr;
+        gap: 20px;
+    }
+    
+    .sidebar {
+        width: 260px;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .hero-section {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+    
+    .hero-image {
+        order: -1;
+        height: 250px;
+        margin-bottom: 20px;
+    }
+    
+    .floating-card:nth-child(2) {
+        right: 50px;
+    }
+    
+    .floating-card:nth-child(3) {
+        left: 30px;
+        transform: translateX(-30%);
+    }
+}
+
+/* Планшеты и мобильные */
+@media (max-width: 768px) {
+    /* Хедер */
+    .header-content {
+        padding: 10px 0;
+    }
+    
+    .logo {
+        font-size: 20px;
+    }
+    
+    .logo i {
+        font-size: 24px;
+    }
+    
+    /* Основная навигация */
+    .nav-menu {
+        display: none;
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: rgba(15, 23, 42, 0.98);
+        backdrop-filter: blur(20px);
+        padding: 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        z-index: 999;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .nav-menu.show {
+        display: flex;
+    }
+    
+    .nav-link {
+        padding: 12px 15px;
+        justify-content: flex-start;
+        font-size: 16px;
+    }
+    
+    /* Кнопка меню для мобильных */
+    .mobile-menu-btn {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    /* Элементы управления в хедере */
+    .header-controls {
+        gap: 10px;
+    }
+    
+    .support-btn,
+    #auth-button,
+    #profile-button {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+    
+    .dropdown-btn {
+        padding: 8px 10px;
+        min-width: 40px;
+    }
+    
+    .dropdown-btn span {
+        display: none;
+    }
+    
+    /* Главный контент */
+    .main-content {
+        grid-template-columns: 1fr;
+        padding: 0 15px;
+        gap: 20px;
+    }
+    
+    .sidebar {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: -280px;
+        height: 100vh;
+        width: 280px;
+        z-index: 1000;
+        transition: left 0.3s ease;
+        margin: 0;
+        border-radius: 0;
+        overflow-y: auto;
+    }
+    
+    .sidebar.show {
+        display: block;
+        left: 0;
+    }
+    
+    .content {
+        padding: 20px;
+        margin-left: 0;
+    }
+    
+    /* Сетка товаров */
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .feature-card {
+        padding: 20px;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    /* Герой секция */
+    .hero-title {
+        font-size: 32px;
+        line-height: 1.2;
+    }
+    
+    .hero-subtitle {
+        font-size: 16px;
+    }
+    
+    .btn-large {
+        padding: 14px 28px;
+        font-size: 15px;
+    }
+    
+    /* Категории */
+    .categories {
+        gap: 8px;
+        justify-content: center;
+    }
+    
+    .category-btn {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+    
+    /* Карточки товаров */
+    .product-card {
+        min-height: auto;
+    }
+    
+    .product-image {
+        height: 120px;
+    }
+    
+    .product-info {
+        padding: 15px;
+    }
+    
+    .product-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .product-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    /* Модальные окна */
+    .modal-content {
+        width: 95%;
+        margin: 10px;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+    
+    .support-modal-content {
+        max-width: 95% !important;
+        max-height: 90vh !important;
+    }
+    
+    .support-dashboard {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    /* Корзина */
+    .cart-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .cart-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .cart-item-controls {
+        justify-content: center;
+        width: 100%;
+    }
+    
+    /* Страница оплаты */
+    .payment-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 15px 0;
+    }
+    
+    .order-info {
+        position: static;
+        max-height: none;
+    }
+    
+    .method-tabs {
+        flex-wrap: wrap;
+    }
+    
+    .method-tab {
+        min-width: calc(33.333% - 7px);
+        padding: 12px 8px;
+        font-size: 13px;
+    }
+    
+    /* Профиль */
+    .profile-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .profile-sidebar {
+        position: static;
+        order: 2;
+    }
+    
+    .profile-content {
+        order: 1;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .profile-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    /* Поиск */
+    #search-input {
+        padding: 14px 16px 14px 50px;
+        font-size: 14px;
+    }
+    
+    .search-box i {
+        left: 16px;
+        font-size: 16px;
+    }
+    
+    .page-title {
+        font-size: 1.8rem;
+        justify-content: center;
+        text-align: center;
+        margin-bottom: 15px;
+    }
+    
+    /* Плавные карточки в герое для мобильных */
+    .floating-card {
+        position: relative;
+        margin: 10px auto;
+        width: 90%;
+        transform: none !important;
+        animation: mobileFloat 4s ease-in-out infinite;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+    }
+    
+    .floating-card:nth-child(1) {
+        animation-delay: 0s;
+    }
+    
+    .floating-card:nth-child(2) {
+        animation-delay: 0.5s;
+    }
+    
+    .floating-card:nth-child(3) {
+        animation-delay: 1s;
+    }
+    
+    @keyframes mobileFloat {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-8px);
+        }
+    }
+}
+
+/* Маленькие мобильные устройства */
+@media (max-width: 480px) {
+    body {
+        font-size: 14px;
+    }
+    
+    .container {
+        padding: 0 12px;
+    }
+    
+    .content {
+        padding: 15px;
+    }
+    
+    /* Хедер */
+    .header-content {
+        gap: 10px;
+    }
+    
+    .logo {
+        font-size: 18px;
+        gap: 8px;
+    }
+    
+    .logo i {
+        font-size: 22px;
+    }
+    
+    /* Элементы управления */
+    .header-controls {
+        gap: 8px;
+    }
+    
+    .dropdown {
+        margin-right: 5px;
+    }
+    
+    .dropdown-btn {
+        padding: 6px 8px;
+        min-width: 36px;
+    }
+    
+    /* Кнопки */
+    .btn {
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+    
+    /* Текст */
+    .hero-title {
+        font-size: 28px;
+    }
+    
+    .hero-subtitle {
+        font-size: 14px;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+    
+    /* Карточки */
+    .product-name {
+        font-size: 15px;
+        height: auto;
+    }
+    
+    .product-description {
+        font-size: 13px;
+        height: auto;
+    }
+    
+    .product-price {
+        font-size: 18px;
+    }
+    
+    /* Формы */
+    .form-control {
+        padding: 10px 14px;
+        font-size: 16px; /* Для удобства на мобильных */
+    }
+    
+    /* SMS код */
+    .sms-digit {
+        width: 35px;
+        height: 45px;
+        font-size: 18px;
+    }
+    
+    /* Категории */
+    .categories {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .category-btn {
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+    
+    /* QR код */
+    .qr-container {
+        padding: 20px;
+        min-height: 250px;
+    }
+    
+    #qr-placeholder i {
+        font-size: 60px;
+    }
+    
+    #qr-image {
+        max-width: 200px;
+    }
+    
+    /* Бейджи */
+    .badge, .sidebar-badge {
+        width: 18px;
+        height: 18px;
+        font-size: 10px;
+    }
+    
+    /* Страница оплаты - исправление полей ввода */
+    .card-form .form-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    /* Поддержка в модальном окне */
+    .support-card {
+        padding: 15px;
+    }
+    
+    .card-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+    
+    .contact-info {
+        padding: 10px;
+    }
+}
+
+/* Очень маленькие устройства */
+@media (max-width: 360px) {
+    .logo span {
+        display: none;
+    }
+    
+    .logo i {
+        font-size: 24px;
+    }
+    
+    .hero-title {
+        font-size: 24px;
+    }
+    
+    .page-title {
+        font-size: 1.5rem;
+    }
+    
+    .method-tab {
+        font-size: 12px;
+        padding: 10px 6px;
+    }
+}
+
+/* Исправления для landscape режима */
+@media (max-height: 600px) and (orientation: landscape) {
+    .hero-section {
+        min-height: auto;
+    }
+    
+    .hero-image {
+        height: 180px;
+    }
+    
+    .modal-content {
+        max-height: 80vh;
+    }
+    
+    .auth-modal-content {
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+}
+
+/* Исправление тач-событий для iOS */
+@media (hover: none) and (pointer: coarse) {
+    .btn:hover,
+    .nav-link:hover,
+    .sidebar-link:hover,
+    .category-btn:hover {
+        transform: none;
+    }
+    
+    .product-card:hover {
+        transform: none;
+    }
+    
+    /* Увеличиваем тач-таргеты для мобильных */
+    .btn,
+    .nav-link,
+    .sidebar-link,
+    .category-btn,
+    .quantity-btn,
+    .sms-digit {
+        min-height: 44px;
+    }
+    
+    .product-actions .btn {
+        min-height: 40px;
+    }
+}
+
+/* Исправление для iOS input zoom */
+@media screen and (max-width: 768px) {
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="password"],
+    input[type="number"],
+    textarea {
+        font-size: 16px !important;
+    }
+}
+
+/* Плавные переходы */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Исправление скролла на iOS */
+.modal-content,
+.support-modal-content,
+.order-info,
+.method-panel {
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Исправление для меню выбора языка/валюты на мобильных */
+@media (max-width: 768px) {
+    .dropdown-menu {
+        position: fixed !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        width: 90vw !important;
+        max-width: 300px !important;
+        z-index: 10000 !important;
+    }
+}
+
+/* Темный режим для мобильных */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: #0f172a;
+    }
+}
+
+/* Исправление для fixed элементов на iOS */
+.header {
+    position: -webkit-sticky;
+    position: sticky;
+}
+
+/* Улучшение производительности анимаций на мобильных */
+@media (max-width: 768px) {
+    .floating-card {
+        animation: mobileFloat 6s ease-in-out infinite;
+        will-change: transform;
+    }
+    
+    .btn:hover,
+    .nav-link:hover,
+    .sidebar-link:hover {
+        transition: none;
+    }
+}
+
+/* Фикс для flex-элементов на мобильных */
+@media (max-width: 768px) {
+    .d-flex {
+        flex-wrap: wrap;
+    }
+    
+    .form-row {
+        flex-direction: column;
+    }
+}
+
+/* ==================== КОНЕЦ АДАПТИВНЫХ СТИЛЕЙ ==================== */
+
+
+
+
+
+/* удаление регистрации 
+
+
+
+
+
+
+/* ==================== УДАЛЕНИЕ ОКНА РЕГИСТРАЦИИ ==================== */
+
+/* 1. Скрываем блок авторизации в сайдбаре */
+.sidebar-auth-prompt {
+    display: none !important;
+}
+
+/* 2. Скрываем кнопку "Войти" в хедере */
+#auth-button {
+    display: none !important;
+}
+
+/* 3. Убираем ограничения для неавторизованных пользователей */
+.sidebar.unauthenticated .sidebar-header,
+.sidebar.unauthenticated .sidebar-nav,
+.sidebar.unauthenticated .user-info {
+    display: block !important;
+}
+
+/* 4. Показываем все навигационные элементы независимо от статуса авторизации */
+.sidebar-link[data-page="balance"],
+.sidebar-link[data-page="profile"],
+.sidebar-link[data-page="favorites"],
+.sidebar-link[data-page="history"] {
+    display: flex !important;
+}
+
+/* 5. Показываем все страницы даже для неавторизованных пользователей */
+.page.requires-auth {
+    display: block !important;
+}
+
+/* 6. Убираем оверлей для защищенных разделов */
+.auth-required .auth-overlay {
+    display: none !important;
+}
+
+/* 7. Показываем информацию о пользователе в сайдбаре (даже если не авторизован) */
+.user-info {
+    display: flex !important;
+}
+
+/* 8. Удаляем сообщение "Войдите в аккаунт" из сайдбара */
+.sidebar.unauthenticated .sidebar-header {
+    display: block !important;
+}
+
+/* 9. Показываем все функции независимо от статуса авторизации */
+.sidebar-nav {
+    display: flex !important;
+}
+
+/* 10. Убираем классы, которые скрывают контент для неавторизованных */
+.sidebar.unauthenticated {
+    background: rgba(15, 23, 42, 0.8) !important;
+}
+
+.sidebar.unauthenticated .sidebar-link {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+/* 11. Скрываем только само окно регистрации, но оставляем функционал */
+.sidebar-auth-prompt {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+}
+
+/* 12. Убираем текст "Войдите в аккаунт" из пользовательской информации */
+.user-name:empty::before,
+.user-name:contains("Войдите в аккаунт") {
+    content: "Гость" !important;
+}
+
+/* 13. Убираем стили для неавторизованного состояния сайдбара */
+.sidebar:not(.authenticated) {
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+/* 14. Гарантируем, что все элементы сайдбара видны */
+.sidebar * {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* 15. Убираем любые блокировки для неавторизованных пользователей */
+.auth-overlay,
+.auth-required:after {
+    display: none !important;
+}
+
+/* ==================== ДОПОЛНИТЕЛЬНЫЕ ИСПРАВЛЕНИЯ ==================== */
+
+/* Если есть модальное окно авторизации, скрываем его триггеры */
+[onclick*="showAuthModal"],
+[href*="#auth"],
+[data-action="login"],
+[data-target="#auth-modal"] {
+    display: none !important;
+}
+
+/* Убираем всплывающие окна с требованием авторизации */
+.modal[aria-label*="войти"],
+.modal[aria-label*="авторизац"],
+.modal[aria-label*="регистрац"],
+.modal[id*="auth"],
+.modal[id*="login"],
+.modal[id*="register"] {
+    display: none !important;
+}
+
+/* Если есть плавающее окно авторизации */
+.floating-auth-window,
+.login-popup,
+.register-popup {
+    display: none !important;
+}
+
+/* ==================== АДАПТИВНОСТЬ ==================== */
+
+@media (max-width: 768px) {
+    /* На мобильных тоже скрываем кнопку входа */
+    #auth-button {
+        display: none !important;
+    }
+    
+    /* Гарантируем, что сайдбар выглядит нормально на мобильных */
+    .sidebar {
+        display: block !important;
+    }
+}
+
+/* ==================== ПЕРЕОПРЕДЕЛЕНИЕ СТИЛЕЙ ДЛЯ ГОСТЕЙ ==================== */
+
+/* Если пользователь не авторизован, показываем всё как для авторизованного */
+body:not(.authenticated) .authenticated-only,
+body.authenticated .unauthenticated-only {
+    display: none !important;
+}
+
+body:not(.authenticated) .unauthenticated-only,
+body.authenticated .authenticated-only {
+    display: block !important;
+}
+
+/* Но мы хотим показывать всё всегда, поэтому: */
+.authenticated-only,
+.unauthenticated-only {
+    display: block !important;
+}
+
+/* Убираем разделение на авторизованных/неавторизованных */
+.sidebar.authenticated .sidebar-auth-prompt,
+.sidebar.unauthenticated .sidebar-auth-prompt {
+    display: none !important;
+}
+
+.sidebar.authenticated .sidebar-header,
+.sidebar.unauthenticated .sidebar-header,
+.sidebar.authenticated .sidebar-nav,
+.sidebar.unauthenticated .sidebar-nav {
+    display: block !important;
+}
+
+/* ==================== ФИНАЛЬНЫЕ ИСПРАВЛЕНИЯ ==================== */
+
+/* Гарантируем, что никакие элементы не скрыты из-за авторизации */
+[style*="display: none"][class*="auth"],
+[style*="visibility: hidden"][class*="auth"] {
+    display: block !important;
+    visibility: visible !important;
+}
+
+/* Убираем любые скрытые элементы, связанные с авторизацией */
+.hidden-by-auth,
+.requires-login,
+.login-required {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+
+
+
+
+
+
+/* конец удаления регистрации 
+
+
+УДАЛЕНИЯ аватарку человечка и NaN₽
+
+
+/* ==================== ВАРИАНТ БЕЗ УДАЛЕНИЯ СТРУКТУРЫ ==================== */
+/* Если хотите просто скрыть контент, но оставить структуру */
+
+.user-avatar,
+.user-name,
+.user-balance {
+    visibility: hidden !important;
+    height: 0 !important;
+    overflow: hidden !important;
+}
+
+.user-info {
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+
+

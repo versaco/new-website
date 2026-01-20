@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Добавьте в <head> -->
+    <meta name="description" content="GameStore - лучший магазин цифровых товаров и игр. Мгновенная доставка, безопасная оплата, гарантия качества.">
+    <meta name="keywords" content="игры, steam, ключи, подписки, цифровые товары">
+    <meta property="og:title" content="GameStore - Магазин цифровых товаров">
+    <meta property="og:description" content="Лучшие цифровые товары и игры по выгодным ценам">
+    <meta property="og:type" content="website">
+    <title>🎮 GameStore - Магазин цифровых товаров</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-text">GameStore</div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo" id="home-button" style="cursor: pointer;">
+                    <i class="fas fa-gamepad"></i>
+                    <span>GameStore</span>
+                </div>
+                
+                <div class="header-controls">
+                    <!-- Кнопка входа/регистрации -->
+                    <button class="btn btn-outline" id="auth-button">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Войти</span>
+                    </button>
+
+                    <!-- Кнопка профиля для авторизованных -->
+                    <button class="btn btn-outline authenticated-only" id="profile-button">
+                        <i class="fas fa-user"></i>
+                        <span>Профиль</span>
+                    </button>
+
+                    <!-- Dropdown меню -->
+                    <div class="dropdown">
+                        <button class="dropdown-btn language-selector">
+                            <i class="fas fa-globe"></i>
+                            <span>🇷🇺 Русский</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        
+                        <div class="dropdown-menu language-menu">
+                            <div class="dropdown-item active" data-lang="ru">
+                                <span>🇷🇺 Русский</span>
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="dropdown-item" data-lang="en">
+                                <span>🇺🇸 English</span>
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="dropdown-item" data-lang="de">
+                                <span>🇩🇪 Deutsch</span>
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="dropdown-item" data-lang="fr">
+                                <span>🇫🇷 Français</span>
+                                <i class="fas fa-check"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown">
+                        <button class="dropdown-btn currency-selector">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>₽ RUB</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-menu currency-menu">
+                            <div class="dropdown-item active" data-currency="RUB">
+                                <span>₽ RUB - Российский рубль</span>
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="dropdown-item" data-currency="USD">
+                                <span>$ USD - Доллар США</span>
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="dropdown-item" data-currency="EUR">
+                                <span>€ EUR - Евро</span>
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="dropdown-item" data-currency="KZT">
+                                <span>₸ KZT - Казахстанский тенге</span>
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="dropdown-item" data-currency="UAH">
+                                <span>₴ UAH - Украинская гривна</span>
+                                <i class="fas fa-check"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    
+                    <nav class="nav-menu">
+                        <a href="#" data-page="main" class="nav-link active">
+                            <i class="fas fa-home"></i>
+                            <span data-translate="main">Главная</span>
+                        </a>
+                        <a href="#" data-page="catalog" class="nav-link">
+                            <i class="fas fa-store"></i>
+                            <span data-translate="catalog">Каталог</span>
+                        </a>
+                        <a href="#" data-page="cart" class="nav-link">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span data-translate="cart">Корзина</span>
+                            <span class="badge cart-count">0</span>
+                        </a>
+                        <a href="#" data-page="favorites" class="nav-link">
+                            <i class="fas fa-heart"></i>
+                            <span data-translate="favorites">Избранное</span>
+                            <span class="badge favorites-count" style="display: none;">0</span>
+                        </a>
+                        <a href="#" class="nav-link support-nav-link" id="new-header-support">
+                            <i class="fas fa-headset"></i>
+                            <span data-translate="support">Поддержка</span>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="main-content">
+                <!-- Sidebar -->
+                <aside class="sidebar unauthenticated" id="sidebar">
+                    <div class="sidebar-header">
+                        <div class="user-info">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="user-details">
+                                <div class="user-name" id="sidebar-user-name">Пользователь</div>
+                                <div class="user-balance" id="sidebar-balance">0 руб.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Промпт авторизации -->
+                    <div class="sidebar-auth-prompt unauthenticated-only">
+                        <h4>Войдите в аккаунт</h4>
+                        <p>Чтобы получить доступ ко всем функциям</p>
+                        <button class="btn btn-primary btn-sm w-100" id="sidebar-login-btn">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Войти или Зарегистрироваться
+                        </button>
+                    </div>
+                                            
+                    <nav class="sidebar-nav">
+                        <a href="#" data-page="main" class="sidebar-link active">
+                            <i class="fas fa-home"></i>
+                            <span data-translate="main">Главная</span>
+                        </a>
+                        <a href="#" data-page="catalog" class="sidebar-link">
+                            <i class="fas fa-gamepad"></i>
+                            <span data-translate="catalog">Каталог</span>
+                        </a>
+                        <a href="#" data-page="cart" class="sidebar-link">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span data-translate="cart">Корзина</span>
+                            <span class="sidebar-badge cart-count">0</span>
+                        </a>
+                        <a href="#" data-page="favorites" class="sidebar-link">
+                            <i class="fas fa-heart"></i>
+                            <span data-translate="favorites">Избранное</span>
+                            <span class="sidebar-badge favorites-count" style="display: none;">0</span>
+                        </a>
+                        <a href="#" data-page="balance" class="sidebar-link requires-auth">
+                            <i class="fas fa-wallet"></i>
+                            <span data-translate="balance">Баланс</span>
+                        </a>
+                        <a href="#" data-page="profile" class="sidebar-link requires-auth">
+                            <i class="fas fa-user"></i>
+                            <span data-translate="profile">Профиль</span>
+                        </a>
+                        <a href="#" class="sidebar-link support-sidebar-link" id="new-sidebar-support">
+                            <i class="fas fa-headset"></i>
+                            <span data-translate="support">Поддержка</span>
+                        </a>
+
+
+
+                        </a>
+                    </nav>
+                </aside>
+
+                <!-- Content Area -->
+                <div class="content">
+                    <!-- Main Page -->
+                    <div id="main-page" class="page active">
+                        <div class="hero-section">
+                            <div class="hero-content">
+                                <h1 class="hero-title" data-translate="welcome">Добро пожаловать в <span class="gradient-text">GameStore</span></h1>
+                                <p class="hero-subtitle" data-translate="subtitle">Лучшие цифровые товары и игры по выгодным ценам</p>
+                                <button class="btn btn-primary btn-large" data-page="catalog">
+                                    <i class="fas fa-shopping-bag"></i>
+                                    <span data-translate="startShopping">Начать покупки</span>
+                                </button>
+                            </div>
+                            <div class="hero-image">
+                                <div class="floating-card">
+                                    <i class="fas fa-bolt"></i>
+                                    <span data-translate="instantDelivery">Мгновенная доставка</span>
+                                </div>
+                                <div class="floating-card">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span data-translate="guarantee">100% гарантия</span>
+                                </div>
+                                <div class="floating-card">
+                                    <i class="fas fa-headset"></i>
+                                    <span data-translate="support24">Поддержка 24/7</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="features-grid">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-rocket"></i>
+                                </div>
+                                <h3 data-translate="feature1">Мгновенная доставка</h3>
+                                <p data-translate="feature1Desc">Товары приходят сразу после оплаты</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h3 data-translate="feature2">Безопасная оплата</h3>
+                                <p data-translate="feature2Desc">Все платежи защищены</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-gem"></i>
+                                </div>
+                                <h3 data-translate="feature3">Гарантия качества</h3>
+                                <p data-translate="feature3Desc">Только официальные товары</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-percentage"></i>
+                                </div>
+                                <h3 data-translate="feature4">Лучшие цены</h3>
+                                <p data-translate="feature4Desc">Дешевле чем в официальных магазинах</p>
+                            </div>
+                        </div>
+
+                        <section class="popular-section">
+                            <h2 class="section-title">
+                                <i class="fas fa-fire"></i>
+                                <span data-translate="popular">Популярные товары</span>
+                            </h2>
+                            <div class="products-grid" id="popular-products">
+                                <!-- Popular products will be loaded here -->
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Catalog Page -->
+                    <div id="catalog-page" class="page">
+                        <div class="page-header">
+                            <h1 class="page-title">
+                                <i class="fas fa-search"></i>
+                                <span data-translate="catalog">Каталог товаров</span>
+                            </h1>
+                            <div class="search-box">
+                                <input type="text" id="search-input" placeholder="Поиск игр, ключей, подписок..." data-translate-placeholder="search_placeholder">
+                                <i class="fas fa-search"></i>
+                                <div id="search-suggestions" class="search-suggestions"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="categories">
+                            <button class="category-btn active" data-category="all">
+                                <i class="fas fa-th-large"></i>
+                                <span data-translate="allProducts">Все товары</span>
+                            </button>
+                            <button class="category-btn" data-category="steam">
+                                <i class="fab fa-steam"></i>
+                                Steam
+                            </button>
+                            <button class="category-btn" data-category="games">
+                                <i class="fas fa-gamepad"></i>
+                                <span data-translate="games">Игры</span>
+                            </button>
+                            <button class="category-btn" data-category="subscriptions">
+                                <i class="fas fa-crown"></i>
+                                <span data-translate="subscriptions">Подписки</span>
+                            </button>
+                            <button class="category-btn" data-category="currency">
+                                <i class="fas fa-coins"></i>
+                                <span data-translate="currency">Валюта</span>
+                            </button>
+                            <button class="category-btn" data-category="software">
+                                <i class="fas fa-desktop"></i>
+                                <span data-translate="software">Софт</span>
+                            </button>
+                            <button class="category-btn" data-category="gift-cards">
+                                <i class="fas fa-gift"></i>
+                                <span data-translate="giftCards">Подарочные карты</span>
+                            </button>
+                        </div>
+
+                        <div class="products-grid" id="catalog-products">
+                            <!-- Products will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Cart Page -->
+                    <div id="cart-page" class="page">
+                        <div class="page-header">
+                            <h1 class="page-title">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span data-translate="cart">Корзина</span>
+                            </h1>
+                        </div>
+                        
+                        <div class="cart-container">
+                            <div class="cart-items" id="cart-items">
+                                <!-- Cart items will be loaded here -->
+                            </div>
+                            
+                            <div class="cart-summary">
+                                <div class="summary-card">
+                                    <h3 data-translate="orderSummary">Сводка заказа</h3>
+                                    <div class="summary-row">
+                                        <span data-translate="items">Товары:</span>
+                                        <span id="summary-items">0</span>
+                                    </div>
+                                    <div class="summary-row">
+                                        <span data-translate="discount">Скидка:</span>
+                                        <span id="summary-discount">0 руб.</span>
+                                    </div>
+                                    <div class="summary-total">
+                                        <span data-translate="total">Итого:</span>
+                                        <span id="cart-total-amount">0 руб.</span>
+                                    </div>
+                                    <div class="cart-header">
+    <h2>Ваша корзина</h2>
+    <button id="clear-cart-btn" class="btn btn-outline-danger btn-sm">
+        <i class="fas fa-trash-alt"></i> Очистить корзину
+    </button>
+</div>
+                                    <button class="btn btn-primary btn-large" id="checkout-btn">
+                                        <i class="fas fa-credit-card"></i>
+                                        Перейти к оплате
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Page -->
+<div id="payment-page" class="page">
+    <div class="page-header">
+        <h2 class="page-title"><i class="fas fa-credit-card"></i> Оформление заказа</h2>
+        <button id="back-to-cart" class="btn btn-outline">
+            <i class="fas fa-arrow-left"></i> Назад в корзину
+        </button>
+    </div>
+    
+    <div class="payment-container">
+        <!-- Левая колонка -->
+        <div class="order-info">
+            <h3><i class="fas fa-receipt"></i> Ваш заказ</h3>
+            
+            <div class="order-details">
+                <div class="order-item">
+                    <span>Товары (<span id="payment-items-count">0</span> шт.)</span>
+                    <span id="payment-items-total">0 ₽</span>
+                </div>
+                <div class="order-item">
+                    <span>Скидка</span>
+                    <span id="payment-discount">0 ₽</span>
+                </div>
+                <div class="order-item total">
+                    <span>Итого к оплате</span>
+                    <span class="total-price" id="payment-total">0 ₽</span>
+                </div>
+            </div>
+            
+            <div class="promo-code-section">
+                <h3><i class="fas fa-tag"></i> Промокод</h3>
+                <div class="promo-input-group">
+                    <input type="text" id="promo-code" class="form-control" placeholder="Введите промокод">
+                    <button id="apply-promo" class="btn btn-outline">Применить</button>
+                </div>
+                <div id="promo-message" class="promo-message"></div>
+            </div>
+        </div>
+        
+        <!-- Правая колонка -->
+        <div class="payment-methods">
+            <h3><i class="fas fa-wallet"></i> Способ оплаты</h3>
+            
+            <div class="method-tabs">
+                <button class="method-tab active" data-method="qr">
+                    <i class="fas fa-qrcode"></i> QR-код
+                </button>
+                <button class="method-tab" data-method="card">
+                    <i class="fas fa-credit-card"></i> Карта
+                </button>
+                <button class="method-tab" data-method="phone">
+                    <i class="fas fa-mobile-alt"></i> По телефону
+                </button>
+            </div>
+            
+            <!-- QR метод -->
+            <div id="qr-method" class="method-panel active">
+                <div class="qr-container">
+                    <div id="qr-placeholder">
+                        <i class="fas fa-qrcode"></i>
+                        <p>Нажмите "Сгенерировать QR-код" для оплаты</p>
+                    </div>
+                    <canvas id="qr-canvas" style="display: none;"></canvas>
+                    <img id="qr-image" style="display: none;">
+                </div>
+                
+                <div class="qr-instructions">
+                    <h3><i class="fas fa-info-circle"></i> Как оплатить</h3>
+                    <ol>
+                        <li>Нажмите кнопку "Сгенерировать QR-код"</li>
+                        <li>Отсканируйте код через приложение вашего банка</li>
+                        <li>Подтвердите платеж в приложении</li>
+                        <li>Ожидайте автоматического подтверждения</li>
+                    </ol>
+                </div>
+                
+                <button id="generate-qr" class="btn btn-primary w-100 mt-auto">
+                    <i class="fas fa-qrcode"></i> Сгенерировать QR-код
+                </button>
+            </div>
+            
+            <!-- Карта метод -->
+            <div id="card-method" class="method-panel">
+                <div class="card-form">
+                    <div class="form-group">
+                        <label for="card-number">Номер карты</label>
+                        <input type="text" id="card-number" class="form-control" placeholder="0000 0000 0000 0000">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="card-expiry">Срок действия</label>
+                            <input type="text" id="card-expiry" class="form-control" placeholder="ММ/ГГ">
+                        </div>
+                        <div class="form-group">
+                            <label for="card-cvc">CVC/CVV</label>
+                            <input type="text" id="card-cvc" class="form-control" placeholder="123">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="card-holder">Имя держателя карты</label>
+                        <input type="text" id="card-holder" class="form-control" placeholder="IVAN IVANOV">
+                    </div>
+                    
+                    <button id="pay-card" class="btn btn-primary w-100 mt-auto">
+                        <i class="fas fa-lock"></i> Оплатить картой
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Телефон метод -->
+            <div id="phone-method" class="method-panel">
+                <div class="form-group">
+                    <label for="phone-number">Номер телефона</label>
+                    <input type="tel" id="phone-number" class="form-control" placeholder="+7 (999) 999-99-99">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone-bank">Выберите банк</label>
+                    <select id="phone-bank" class="form-control">
+                        <option value="">Выберите банк...</option>
+                        <option value="sber">СберБанк</option>
+                        <option value="tinkoff">Тинькофф</option>
+                        <option value="vtb">ВТБ</option>
+                        <option value="alfa">Альфа-Банк</option>
+                    </select>
+                </div>
+                
+                <div class="phone-info">
+                    <p><i class="fas fa-info-circle"></i> После оплаты проверьте SMS от вашего банка для получения товара</p>
+                </div>
+                
+                <button id="pay-phone" class="btn btn-primary w-100 mt-auto">
+                    <i class="fas fa-mobile-alt"></i> Оплатить по номеру телефона
+                </button>
+            </div>
+            
+            <!-- Статус платежа -->
+            <div class="payment-status">
+                <h3><i class="fas fa-history"></i> Статус платежа</h3>
+                <div class="status-container">
+                    <div class="status-indicator">
+                        <div class="status-dot pending"></div>
+                        <span id="status-text">Ожидание выбора способа оплаты</span>
+                    </div>
+                    <div class="status-details" id="status-details">
+                        <p>Выберите способ оплаты и следуйте инструкциям</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+                    <!-- Favorites Page -->
+                    <div id="favorites-page" class="page">
+                        <div class="page-header">
+                            <h1 class="page-title">
+                                <i class="fas fa-heart"></i>
+                                <span data-translate="favorites">Избранное</span>
+                                <small style="font-size: 14px; color: #888; margin-left: 10px;">
+                                    (Товаров: <span id="favorites-count-debug">0</span>)
+                                </small>
+                            </h1>
+                        </div>
+                        
+                        <div id="favorites-debug" style="padding: 10px; background: #f0f0f0; color: #333; margin-bottom: 20px; display: none;">
+                            Отладка: <span id="favorites-debug-info"></span>
+                        </div>
+                        
+                        <div class="products-grid" id="favorites-products">
+                            <!-- Favorite products will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Balance Page -->
+                    <div id="balance-page" class="page">
+                        <div class="page-header">
+                            <h1 class="page-title">
+                                <i class="fas fa-wallet"></i>
+                                <span data-translate="balance">Баланс</span>
+                            </h1>
+                        </div>
+                        
+                        <div class="text-center mb-20">
+                            <div style="font-size: 32px; font-weight: bold; color: var(--primary-color);" id="balance-amount">0 руб.</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="deposit-amount" data-translate="depositAmount">Сумма пополнения:</label>
+                            <input type="number" id="deposit-amount" class="form-control" placeholder="Введите сумму" data-translate-placeholder="enterAmount">
+                        </div>
+
+                        <div class="form-group">
+                            <label data-translate="paymentMethod">Способ оплаты:</label>
+                            <div class="d-flex" style="gap: 10px; flex-wrap: wrap;">
+                                <button class="btn btn-outline payment-method" data-method="card">💳 <span data-translate="bankCard">Банковская карта</span></button>
+                                <button class="btn btn-outline payment-method" data-method="sbp">📱 <span data-translate="sbp">СБП (Сбер)</span></button>
+                                <button class="btn btn-outline payment-method" data-method="yoomoney">👛 <span data-translate="yoomoney">ЮMoney</span></button>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary w-100" id="deposit-btn">💳 <span data-translate="deposit">Пополнить баланс</span></button>
+                    </div>
+
+                    <!-- Profile Page -->
+                    <div id="profile-page" class="page">
+                        <div class="page-header">
+                            <h1 class="page-title">
+                                <i class="fas fa-user-edit"></i>
+                                <span data-translate="profile">Профиль</span>
+                            </h1>
+                        </div>
+                        
+                        <div class="profile-container">
+                            <!-- Левая колонка - информация профиля -->
+                            <div class="profile-sidebar">
+                                <div class="profile-avatar-section">
+                                    <div class="profile-avatar" id="profile-avatar">
+                                        <i class="fas fa-user" id="profile-avatar-icon"></i>
+                                        <div class="avatar-overlay">
+                                            <i class="fas fa-camera"></i>
+                                        </div>
+                                    </div>
+                                    <input type="file" id="avatar-upload" accept="image/*" style="display: none;">
+                                    <button class="btn btn-outline btn-sm" id="change-avatar-btn">
+                                        <i class="fas fa-camera"></i>
+                                        <span>Сменить аватар</span>
+                                    </button>
+                                    <h2 id="profile-display-name">Пользователь</h2>
+                                    <p class="profile-email" id="profile-email">alexey@example.com</p>
+                                </div>
+
+                                <div class="profile-stats">
+                                    <h3><i class="fas fa-chart-bar"></i> Статистика</h3>
+                                    <div class="stats-grid">
+                                        <div class="stat-item">
+                                            <i class="fas fa-shopping-bag"></i>
+                                            <div class="stat-info">
+                                                <span class="stat-value" id="profile-orders-count">0</span>
+                                                <span class="stat-label">Заказов</span>
+                                            </div>
+                                        </div>
+                                        <div class="stat-item">
+                                            <i class="fas fa-wallet"></i>
+                                            <div class="stat-info">
+                                                <span class="stat-value" id="profile-total-spent">0</span>
+                                                <span class="stat-label">Потрачено</span>
+                                            </div>
+                                        </div>
+                                        <div class="stat-item">
+                                            <i class="fas fa-heart"></i>
+                                            <div class="stat-info">
+                                                <span class="stat-value" id="profile-favorites-count">0</span>
+                                                <span class="stat-label">Избранное</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Правая колонка - настройки -->
+                            <div class="profile-content">
+                                <div class="profile-section">
+                                    <h3><i class="fas fa-user-cog"></i> Основная информация</h3>
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label for="profile-name" class="required">Имя</label>
+                                            <input type="text" id="profile-name" class="form-control" placeholder="Введите ваше имя" required>
+                                            <div class="error-message" id="name-error">Поле обязательно для заполнения</div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="profile-email-input" class="required">Email</label>
+                                            <input type="email" id="profile-email-input" class="form-control" placeholder="Введите ваш email" required>
+                                            <div class="error-message" id="email-error">Поле обязательно для заполнения</div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="profile-phone">Телефон</label>
+                                            <input type="tel" id="profile-phone" class="form-control" placeholder="+7 (999) 999-99-99">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="profile-section">
+                                    <h3><i class="fas fa-shield-alt"></i> Безопасность</h3>
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label for="current-password">Текущий пароль</label>
+                                            <input type="password" id="current-password" class="form-control" placeholder="Введите текущий пароль">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="new-password">Новый пароль</label>
+                                            <input type="password" id="new-password" class="form-control" placeholder="Введите новый пароль">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="confirm-password">Подтвердите пароль</label>
+                                            <input type="password" id="confirm-password" class="form-control" placeholder="Подтвердите новый пароль">
+                                            <div class="error-message" id="password-error">Пароли не совпадают</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="profile-section">
+                                    <h3><i class="fas fa-gift"></i> Реферальная система</h3>
+                                    <div class="referral-section">
+                                        <div class="referral-info">
+                                            <p>Приглашайте друзей и получайте бонусы!</p>
+                                            <div class="referral-code">
+                                                <strong>Ваш реферальный код:</strong>
+                                                <div class="code-display">
+                                                    <span id="profile-ref-code">ABCD1234</span>
+                                                    <button class="btn btn-outline btn-sm" id="copy-ref-code">
+                                                        <i class="fas fa-copy"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="profile-actions">
+                                    <button class="btn btn-primary" id="save-profile-btn">
+                                        <i class="fas fa-save"></i>
+                                        Сохранить изменения
+                                    </button>
+                                    <button class="btn btn-outline" id="logout-btn">
+                                        <i class="fas fa-sign-out-alt"></i>
+                                        Выйти
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальные окна -->
+    <!-- Support Modal -->
+    <div class="modal" id="support-modal">
+        <div class="modal-content support-modal-content">
+            <div class="modal-header">
+                <h2>
+                    <i class="fas fa-headset"></i>
+                    <span>Поддержка</span>
+                </h2>
+                <button class="close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="support-dashboard">
+                    <!-- Левая колонка - Контакты -->
+                    <div class="support-column contacts-column">
+                        <div class="support-card contact-card">
+                            <div class="card-header">
+                                <div class="card-icon telegram-icon">
+                                    <i class="fab fa-telegram"></i>
+                                </div>
+                                <h3>Telegram</h3>
+                            </div>
+                            <p class="card-description">Быстрая помощь в Telegram</p>
+                            <div class="contact-info">
+                                <i class="fab fa-telegram"></i>
+                                <span>@mark52</span>
+                            </div>
+                            <button class="btn btn-telegram">
+                                <i class="fab fa-telegram"></i>
+                                Написать в Telegram
+                            </button>
+                        </div>
+
+                        <div class="support-card contact-card">
+                            <div class="card-header">
+                                <div class="card-icon email-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <h3>Email</h3>
+                            </div>
+                            <p class="card-description">Поддержка по email</p>
+                            <div class="contact-info">
+                                <i class="fas fa-envelope"></i>
+                                <span>555252@gameslova.ru</span>
+                            </div>
+                            <button class="btn btn-email">
+                                <i class="fas fa-paper-plane"></i>
+                                Написать на Email
+                            </button>
+                        </div>
+
+                        <div class="support-card contact-card">
+                            <div class="card-header">
+                                <div class="card-icon chat-icon">
+                                    <i class="fas fa-comments"></i>
+                                </div>
+                                <h3>Онлайн-чат</h3>
+                            </div>
+                            <p class="card-description">Скоро будет доступен</p>
+                            <button class="btn btn-outline" id="start-chat-btn" disabled>
+                                <i class="fas fa-comment"></i>
+                                Скоро доступен
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Правая колонка - Информация -->
+                    <div class="support-column info-column">
+                        <div class="support-card info-card">
+                            <div class="card-header">
+                                <div class="card-icon clock-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <h3>Часы работы</h3>
+                            </div>
+                            <div class="schedule-grid">
+                                <div class="schedule-item">
+                                    <span class="days">Понедельник - Пятница</span>
+                                    <span class="time">09:00 - 22:00</span>
+                                </div>
+                                <div class="schedule-item">
+                                    <span class="days">Суббота - Воскресенье</span>
+                                    <span class="time">10:00 - 20:00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="support-card info-card">
+                            <div class="card-header">
+                                <div class="card-icon shield-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h3>Безопасность</h3>
+                            </div>
+                            <p class="card-description">Все платежи защищены современными методами шифрования</p>
+                            <div class="security-features">
+                                <div class="feature-item">
+                                    <i class="fas fa-lock"></i>
+                                    <span>SSL шифрование</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-user-shield"></i>
+                                    <span>Защита данных</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="support-card info-card">
+                            <div class="card-header">
+                                <div class="card-icon guarantee-icon">
+                                    <i class="fas fa-gem"></i>
+                                </div>
+                                <h3>Гарантия качества</h3>
+                            </div>
+                            <p class="card-description">Только официальные товары и лицензии</p>
+                            <div class="guarantee-features">
+                                <div class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Официальные поставщики</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-award"></i>
+                                    <span>Гарантия возврата</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="response-time-card">
+                            <div class="response-content">
+                                <i class="fas fa-bolt"></i>
+                                <div class="response-text">
+                                    <strong>Среднее время ответа</strong>
+                                    <span>5-10 минут</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="product-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-product-name">Название товара</h2>
+                <button class="close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-product-content">
+                <!-- Product details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="payment-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>
+                    <i class="fas fa-credit-card"></i>
+                    <span data-translate="payment">Оплата заказа</span>
+                </h2>
+                <button class="close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="payment-content">
+                <!-- Payment content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="auth-modal">
+        <div class="modal-content auth-modal-content">
+            <div class="modal-header">
+                <h2>
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span id="auth-modal-title">Вход в аккаунт</span>
+                </h2>
+                <button class="close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- Шаг 1: Вход по логину/паролю -->
+                <div class="auth-step active" id="auth-step-login">
+                    <div class="form-group">
+                        <label for="auth-login">Логин, Email или Телефон</label>
+                        <input type="text" id="auth-login" class="form-control" placeholder="Введите логин, email или телефон">
+                    </div>
+                    <div class="form-group">
+                        <label for="auth-password">Пароль</label>
+                        <input type="password" id="auth-password" class="form-control" placeholder="Введите пароль">
+                        <div class="form-helper">
+                            <a href="#" class="btn-link" id="forgot-password">Забыли пароль?</a>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary w-100" id="login-btn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Войти
+                    </button>
+                    
+                    <div class="auth-divider">
+                        <span>или</span>
+                    </div>
+
+                    <!-- Быстрая регистрация -->
+                    <div class="quick-register">
+                        <h4>Быстрая регистрация</h4>
+                        <div class="auth-methods">
+                            <button class="auth-method-btn" data-method="email">
+                                <i class="fas fa-envelope"></i>
+                                <span>Через Email</span>
+                            </button>
+                            <button class="auth-method-btn" data-method="phone">
+                                <i class="fas fa-mobile-alt"></i>
+                                <span>Через Телефон</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Шаг 2: Регистрация через email/телефон -->
+                <div class="auth-step" id="auth-step-register">
+                    <div class="auth-back">
+                        <button class="btn-link" id="back-to-login">
+                            <i class="fas fa-arrow-left"></i>
+                            Назад ко входу
+                        </button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label id="contact-label">Email</label>
+                        <input type="text" id="auth-contact" class="form-control" placeholder="Введите ваш email">
+                    </div>
+                    <button class="btn btn-primary w-100" id="send-code-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        Отправить код подтверждения
+                    </button>
+                </div>
+
+                <!-- Шаг 3: Ввод кода подтверждения -->
+                <div class="auth-step" id="auth-step-code">
+                    <div class="auth-back">
+                        <button class="btn-link" id="back-to-register">
+                            <i class="fas fa-arrow-left"></i>
+                            Назад
+                        </button>
+                    </div>
+                    
+                    <div class="code-info">
+                        <p>Код отправлен на <span id="contact-display">email@example.com</span></p>
+                    </div>
+                    
+                    <div class="sms-verification">
+                        <div class="sms-code-input">
+                            <input type="text" maxlength="1" class="sms-digit" data-index="0">
+                            <input type="text" maxlength="1" class="sms-digit" data-index="1">
+                            <input type="text" maxlength="1" class="sms-digit" data-index="2">
+                            <input type="text" maxlength="1" class="sms-digit" data-index="3">
+                            <input type="text" maxlength="1" class="sms-digit" data-index="4">
+                            <input type="text" maxlength="1" class="sms-digit" data-index="5">
+                        </div>
+                        <div class="code-timer">
+                            <span id="timer-text">Отправить код повторно через: <span id="timer">60</span> сек</span>
+                            <button class="btn-link" id="resend-code" style="display: none;">Отправить снова</button>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary w-100" id="verify-code-btn">
+                        <i class="fas fa-check"></i>
+                        Подтвердить код
+                    </button>
+                </div>
+
+                <!-- Шаг 4: Создание пароля -->
+                <div class="auth-step" id="auth-step-password">
+                    <div class="auth-back">
+                        <button class="btn-link" id="back-to-code">
+                            <i class="fas fa-arrow-left"></i>
+                            Назад
+                        </button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="auth-new-password">Создайте пароль</label>
+                        <input type="password" id="auth-new-password" class="form-control" placeholder="Минимум 6 символов">
+                    </div>
+                    <div class="form-group">
+                        <label for="auth-confirm-password">Подтвердите пароль</label>
+                        <input type="password" id="auth-confirm-password" class="form-control" placeholder="Повторите пароль">
+                    </div>
+                    <button class="btn btn-primary w-100" id="complete-registration-btn">
+                        <i class="fas fa-user-check"></i>
+                        Завершить регистрацию
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <style>
+    /* Стили для кнопки Купить сейчас в карточках товаров */
+    .buy-now-btn {
+        background: linear-gradient(135deg, #10b981, #059669) !important;
+        border: none !important;
+        color: white !important;
+        padding: 8px 12px !important;
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        border-radius: var(--border-radius) !important;
+        cursor: pointer !important;
+        transition: all 0.3s ease !important;
+        flex: 1 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 5px !important;
+        margin: 0 !important;
+        font-family: inherit !important;
+        position: relative !important;
+        z-index: 1000 !important;
+        pointer-events: all !important;
+    }
+
+    .buy-now-btn:hover {
+        background: linear-gradient(135deg, #059669, #047857) !important;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+    }
+
+    .buy-now-btn:active {
+        transform: scale(0.95);
+    }
+
+    .buy-now-btn i {
+        font-size: 11px;
+    }
+
+    /* Гарантируем что кнопки в карточках товаров работают */
+    .product-actions {
+        display: flex;
+        gap: 6px;
+        margin-top: auto;
+    }
+
+    .product-actions .btn {
+        position: relative !important;
+        z-index: 1000 !important;
+        pointer-events: all !important;
+        cursor: pointer !important;
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        padding: 8px 10px;
+        font-size: 12px;
+        min-height: 32px;
+    }
+
+    .product-actions .favorite-btn {
+        flex: 0 0 auto !important;
+        width: 32px !important;
+        min-width: 32px !important;
+    }
+
+    /* Адаптивность */
+    @media (max-width: 480px) {
+        .product-actions {
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .product-actions .btn {
+            width: 100%;
+            justify-content: center;
+            padding: 10px !important;
+            font-size: 13px !important;
+        }
+        
+        .product-actions .favorite-btn {
+            width: 100% !important;
+            min-width: auto !important;
+        }
+    }
+</style>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="toast-icon" id="toast-icon"></i>
+            <div class="toast-message" id="toast-message"></div>
+        </div>
+    </div>
+    
+    <!-- Сначала данные -->
+    <script src="data.js"></script>
+    
+    <!-- Подключите библиотеку QRCode ПЕРЕД вашим app.js -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    
+    <!-- Потом логика -->
+    <script src="app.js"></script>
+
+
+    <script>
+    function testAddToCart() {
+        if (window.gameStore) {
+            console.log('Тест: Добавляем товар ID 2');
+            window.gameStore.addToCart('2');
+        } else {
+            console.log('GameStore не инициализирован');
+        }
+    }
+    </script>
+</body>
+</html>
